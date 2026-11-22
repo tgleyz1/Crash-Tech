@@ -46,36 +46,6 @@ int** CreationTableau(FILE* f) {
 
     return tab;
 }
-	
-	for(int i = 0; i<LIGNE; i++){
-	//initialisation des variables qui vont être contenu dans chaque colonne
-		int nbAccidents = 0;
-		int indemne = 0;
-		int tue = 0;
-		int grave = 0;
-		int leger = 0;
-		tab[i][0] = 2004 + i;
-		
-		if(annee = tab[i][0]){
-			while(fscanf("%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation, &typeUsager, &gravite, &genre, &naissance, &trajet)==9){
-				if(gravite == 0) indemne++;
-				if(gravite == 1) tue++;
-				if(gravite == 2) grave++;
-				if(gravite == 3) leger++;
-				if()
-				
-				}	
-			}
-			
-			tab[i][1] = nbAccidents;
-			tab[i][2] = tue;
-			tab[i][3] = grave
-			tab[i][4] =
-			tab[i][5] =	 
-			
-		} 
-	}
-}
 
 void consultationStatistique(int **tab){
     int annee;
