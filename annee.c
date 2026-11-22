@@ -66,27 +66,4 @@ void consultationStatistique(int **tab){
                tab[i][0], tab[i][1], tab[i][2], tab[i][3], tab[i][4], tab[i][5]);
     }
 }
-int main(int argc, char ** argv){
 
-	switch (argv[1]){
-		case "YEAR_DATA" : FILE* f = fopen(argv[2],"r");
-			char tmp[1000];
-			fgets(tmp,999,f);
-		break;
-		case "AGE_DATA" : FILE* f = fopen(argv[2],"r");
-			char tmp[1000];
-			fgets(tmp,999,f);
-		
-		break;
-		case "CRASH_DATA" : FILE* f = fopen(argv[2],"r");
-			char tmp[1000];
-			fgets(tmp,999,f);
-		
-		break;
-		default : 
-			printf("erreur d'argument !");
-		break;
-		
-	fclose(f);
-	return 0;
-}
