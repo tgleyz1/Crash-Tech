@@ -2,7 +2,12 @@
 
 //20 lignes pour chaque annee et 6 colonnes pour les différentes 
 //year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, identification, localisation, type_usager, gravite, genre, naissance, trajet;
+//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
+
+int idCollisionExistant(int idCollision, Chainon){
+	
+}
+
 int** CreationTableau(FILE* f) {
 	if(f == NULL) exit(EXIT_FAILURE);
 	//le programme s'est terminé sur un échec ou une erreur 
@@ -18,25 +23,27 @@ int** CreationTableau(FILE* f) {
     	if (tab[i] == NULL){
         	exit(EXIT_FAILURE);
 		}
-		tab[i][0] = 2004 + i
+		tab[i][0] = 2004 + i;
 		for(int j = 1; j < COL; j++){
         	tab[i][j] = 0;
     	}
 	}
-
+	
 	//Remise au début du fichier si un en-tête a déjà été lu
     rewind(f);
-    char ligneTmp[1000];
-    if (fgets(ligneTmp, sizeof(ligneTmp), f) == NULL) {
+    char ligne[1000];
+    if (fgets(ligne, sizeof(ligne), f) == NULL) {
         return tab;
     }
-
+	Chainon* listeIdCollision = NULL;
 	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
 	while(fscanf("%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
     	int i = annee - 2004;
-	if(idx >= 0 && idx < LIGNE){
+	if(i >= 0 && i < LIGNE){
+		
         // il manque le nombre d'accident à faire
+		
     	if (gravite == 1) tab[i][2]++;      //tue
         else if (gravite == 2) tab[i][3]++; //grave 
         else if (gravite == 3) tab[i][4]++; //leger             
@@ -55,7 +62,7 @@ void consultationStatistique(int **tab){
             while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
             annee = -1;
         }
-		if(annee < 2024 || annee > 2025){
+		if(annee < 2004 || annee > 2025){
 			printf("Veuillez saisir une annee comprise entre 2004 et 2025\n");
 		}
     }while(annee < 2004 || annee > 2025);
