@@ -5,7 +5,7 @@
 //annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
 
 int max(int a, int b){
-	return a>b ? 1 : 0;
+	return a>b ? a : b;
 }
 
 int** CreationTableau(FILE* f) {
@@ -41,16 +41,16 @@ int** CreationTableau(FILE* f) {
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
     	int i = annee - 2004;
 	if(i >= 0 && i < LIGNE){
-		
-        // il manque le nombre d'accident à faire
-		
+        //Nombre d'accidents
+		if(max(idCollision,tab[i][1]) = idCollision){
+			tab[i][1] = idCollision;
+		}
     	if (gravite == 1) tab[i][2]++;      //tue
         else if (gravite == 2) tab[i][3]++; //grave 
         else if (gravite == 3) tab[i][4]++; //leger             
 		else if (gravite == 0) tab[i][5]++; //indemne 
         }
     }
-
     return tab;
 }
 
