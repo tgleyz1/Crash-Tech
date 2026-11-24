@@ -4,8 +4,8 @@
 //year,collision_id,location, user_type,severity, gender, birth_year, purpose;
 //annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
 
-int idCollisionExistant(int idCollision, Chainon){
-	
+int max(int a, int b){
+	return a>b ? 1 : 0;
 }
 
 int** CreationTableau(FILE* f) {
