@@ -8,7 +8,7 @@ int max(int a, int b){
 	return a>b ? a : b;
 }
 
-int** CreationTableau(FILE* f) {
+int** creationTableau(FILE* f) {
 	if(f == NULL) exit(EXIT_FAILURE);
 	//le programme s'est terminé sur un échec ou une erreur 
 	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
@@ -35,20 +35,20 @@ int** CreationTableau(FILE* f) {
     if (fgets(ligne, sizeof(ligne), f) == NULL) {
         return tab;
     }
-	Chainon* listeIdCollision = NULL;
+
 	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
-	while(fscanf("%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
     	int i = annee - 2004;
 	if(i >= 0 && i < LIGNE){
         //Nombre d'accidents
-		if(max(idCollision,tab[i][1]) = idCollision){
+		if(max(idCollision,tab[i][1]) == idCollision){
 			tab[i][1] = idCollision;
 		}
-    	if (gravite == 1) tab[i][2]++;      //tue
-        else if (gravite == 2) tab[i][3]++; //grave 
-        else if (gravite == 3) tab[i][4]++; //leger             
-		else if (gravite == 0) tab[i][5]++; //indemne 
+    	if (gravite == 2) tab[i][2]++;      //tue
+        else if (gravite == 3) tab[i][3]++; //grave 
+        else if (gravite == 4) tab[i][4]++; //leger             
+	else if (gravite == 1) tab[i][5]++; //indemne 
         }
     }
     return tab;
@@ -69,7 +69,7 @@ void consultationStatistique(int **tab){
 
     if(tab != NULL){
         int i = annee - 2004;
-        printf("Année %d -> total: %d, tués: %d, graves: %d, légers: %d, indemnes: %d\n",
+        printf("Année %d -> Nombre d'Accident total: %d, tués: %d, graves: %d, légers: %d, indemnes: %d\n",
                tab[i][0], tab[i][1], tab[i][2], tab[i][3], tab[i][4], tab[i][5]);
     }
 }
