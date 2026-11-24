@@ -58,15 +58,19 @@ if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant
 
 page -> age = age; 
 switch case ( genre ){
+	
 case 1 : page -> nbhommes += 1;
 break;
 case 2 : page -> nbfemmes += 1;
+	
 } 
 switch case ( profil ){
+	
 case 1 : page -> nbconducteurs += 1;
 break;
 case 2 : page -> nbpassagers += 1;
 case 3 : page -> nbpietons += 1;
+	
 } 
 
 page -> tot += 1;
@@ -81,32 +85,41 @@ exit(1);
 }
 new -> age = age;
 switch case ( genre ){
+	
 case 1 : new -> nbhommes += 1;
 break;
 case 2 : new -> nbfemmes += 1;
+	
 } 
 switch case ( profil ){
+	
 case 1 : new -> nbconducteurs += 1;
 break;
 case 2 : new -> nbpassagers += 1;
 case 3 : new -> nbpietons += 1;
+
 } 
 
 new -> tot += 1;
 
 while ( p -> suivant != NULL ){
+	
 if ( new -> age == page -> age ){  si l'age est égal à celui du premier chainon
 
 switch case ( genre ){
+	
 case 1 : page -> nbhommes += 1;
 break;
 case 2 : page -> nbfemmes += 1;
+								 
 } 
 switch case ( profil ){
+	
 case 1 : page -> nbconducteurs += 1;
 break;
 case 2 : page -> nbpassagers += 1;
 case 3 : page -> nbpietons += 1;
+	
 } 
 page -> tot += 1;
 } 
@@ -114,5 +127,5 @@ page -> tot += 1;
 }
 }
 
-}while ( fscanf(f, "%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d" ,  &profil,&genre,&age) == 9 );
+}while ( fscanf(f, "%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d" ,  &year, &collision_id, &vehicule_id, &location, &profil, &severity, &genre, &naissance, &trajet) == 9 );
 }
