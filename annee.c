@@ -4,6 +4,7 @@
 //year,collision_id,location, user_type,severity, gender, birth_year, purpose;
 //annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
 
+//fonction max pour trouver l'ID max de collision 
 int max(int a, int b){
 	return a>b ? a : b;
 }
