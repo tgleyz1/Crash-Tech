@@ -2,7 +2,9 @@
 #include <stdlib.h>
 
 
-typedef struct age {        // structure age comprenant les stats des accdient selon l'age des victimes
+
+
+typedef struct age {        // structure age comprenant            les stats des gens de cet age
 
 	int age;
 	int nbfemmes;				
@@ -19,16 +21,6 @@ struct age* suivant;
 
 
 Age* remplirfichier( FILE* f ){
-		int collision_id;
-		int année;
-		int vehicule_id;
-		int location;
-		int severity;
-		int profil ;
-		int genre ; 
-		int naissance;
-		int age ; 
-		int trajet;
 	Age* page = malloc(sizeof(Age)); // initialise le premier chainon age 
 		page -> nbfemmes = 0;
 		page -> nbhommes = 0;
@@ -40,23 +32,36 @@ Age* remplirfichier( FILE* f ){
 		page -> suivant = NULL;
 		
 		if ( f == NULL ){
-		printf("fichier vide... impossible de récuperer les données \n");
+		printf("fichier vide... \n");
 		exit(2);
 		}
 		
-		
+		int collision_id;
+		int annee;
+		int vehicule_id;
+		int location;
+		int severity;
+		int profil ;
+		int genre ; 
+		int naissance;
+		int age ; 
+		int trajet;
 		char ligne[1000];
+		
+		
 		fgets(ligne, sizeof(ligne), f);
 		
+
+		             // range les données des vctimes par age tant que le fichier n'est pas vide
+		while ( fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d" , &annee, &collision_id, &vehicule_id, &location, &profil, &severity, &genre, &naissance, &trajet ) == 9 ){
+		
 	
-	do {                     // range les données des vctimes par age tant que le fichier n'est pas vide
-	
-	fscanf(f,"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d", &year, &collision_id, &vehicule_id, &location, &profil, &severity, &genre, &naissance, &trajet ); // lit les données de la victime ds le fichier
-	
-	age = année - naissance; // calcule l'age
-	
+	if ( naissance != 0 ){
+	age = annee - naissance;
+	 // calcule l'age
+
 	if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant
-	
+
 	page -> age = age; 
 	switch ( genre ){
 	case 1 : page -> nbhommes += 1;
@@ -64,70 +69,139 @@ Age* remplirfichier( FILE* f ){
 	case 2 : page -> nbfemmes += 1;
 	} 
 	switch ( profil ){
-	case 1 : page -> nbc
-	
-	page -> tot += 1;
-	}
-	}
-	
-	
-		if ( new -> age == page -> age ){  //si l'age est égal à celui du premier chainon
-	
-						switch ( genre ){
-							
-	case 1 : page -> nbhommes += 1;
-	break;
-	case 2 : page -> nbfemmes += 1;
-							
-	} 
-					switch ( profil ){
-						
 	case 1 : page -> nbconducteurs += 1;
 	break;
 	case 2 : page -> nbpassagers += 1;
-	case 3 : page -> nbpietons += 1;
-	} 
-	page -> tot += 1;
-	}
-		 else if ( new -> age < page -> age){    // si l'age est inférieur au premier chainon
-		 new -> suivant = page;
-		 page = new; //on place le chainon derrière le chainon ayant le plus petit age
-	switch ( genre ){
-	case 1 : page -> nbhommes += 1;
 	break;
-	case 2 : page -> nbfemmes += 1;
+	case 3 : page -> nbpietons += 1;
+	break;
+	} 
+
+	page -> tot += 1;
+	} 
+	else {
+	
+	int verif = 0;
+	Age* test = page;
+	while( test != NULL) {
+	
+		if (  test -> age == age ){  //si l'age est égal à celui du chainon 
+		verif = 1;
+		break;
+} test = test -> suivant;
+}
+		if ( verif == 1 ){
+	
+	switch ( genre ){
+	case 1 : test -> nbhommes += 1;
+	break;
+	case 2 : test -> nbfemmes += 1;
+	break;
 	} 
 	switch ( profil ){
-	case 1 : page -> nbconducteurs += 1;
+	case 1 : test -> nbconducteurs += 1;
 	break;
-	case 2 : page -> nbpassagers += 1;
-	case 3 : page -> nbpietons += 1;
+	case 2 : test -> nbpassagers += 1;
+	break;
+	case 3 : test -> nbpietons += 1;
+	break;
 	} 
-	page -> tot += 1;
-	
+	test -> tot += 1;
 	}
-	else {    // si l'age est supérieur au premier chainon
-		while ( p -> age > new -> age ){      // on parcours la liste chainée jusqu'à trouver la bonne place de new
-	 p = p-> suivant;
-	 }   new -> suivant = p -> suivant;
-	 	p -> suivant = new;
-	 	switch  ( genre ){
+	
+	else { 
+
+	Age* new = malloc(sizeof(Age));
+	
+	new->age = age;
+	new->nbfemmes = 0;
+	new ->nbhommes = 0;
+	new->nbpassagers = 0;
+	new->nbconducteurs = 0;
+	new->nbpietons = 0;
+	new->tot = 0;
+	new->suivant = NULL;
+	
+	switch ( genre ){
 	case 1 : new -> nbhommes += 1;
 	break;
 	case 2 : new -> nbfemmes += 1;
+	break;
 	} 
-		switch  ( profil ){
+	switch ( profil ){
 	case 1 : new -> nbconducteurs += 1;
 	break;
 	case 2 : new -> nbpassagers += 1;
+	break;
 	case 3 : new -> nbpietons += 1;
+	break;
 	} 
+
 	new -> tot += 1;
-	 
+		 if ( new -> age < page -> age){ // notre chainon est plus petit que le plus petit age de la liste
+		 new -> suivant = page;
+		 page = new; 
 	}
+	else {    // notre plus petit age est plus petit que le chainon
+
+
+		Age*p = page;
+		
+		while (p->suivant != NULL && p -> suivant -> age < new -> age ){      
+	 p = p-> suivant;
 	
-	}while ( fscanf(f,"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d";"%d",  &profil,&genre,&age) == 9 );
+	 }   
+	 
+	 new -> suivant = p -> suivant; // une fois bien placé on met notre nouveau chainon dans la liste
+	 p -> suivant = new;
+
+	 	
+	 }
+	}
+
+
 }
+}
+	}return page;
+}
+
+
+
+void test( Age* page ){
+
+
+	Age* p = page;
+
+
+	while( p != NULL ){
+
+	printf( " voici les données des gens ayant %d ans : \nnombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n nb de pietons %d \n nb de personnes tot %d \n", p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> tot );
+
+	p = p -> suivant; 
+
+	}
+}
+
+int main(){
+
+
+	Age* page = malloc(sizeof(Age));
+
+	FILE *fichier= fopen("cy_crash_tech_big_shuffled.csv", "r");
+	if(fichier==NULL){
+		printf("erreur ouverture fichier \n");
+		exit(1);
+	}
+	page = remplirfichier( fichier );
+	test(page);
+
+	return 0;
+}
+
+
+
+
+
 
 
 
