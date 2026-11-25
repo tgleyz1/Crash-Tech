@@ -32,3 +32,6 @@ int max(int a,int b);
 int min(int a, int b, int c);
 pArbre rotationD(pArbre a);
 pArbre rotationG(pArbre a);
+pArbre doubleRotationD(pArbre a);
+pArbre doubleRotationG(pArbre a);
+pArbre equilibrage(pArbre a);
