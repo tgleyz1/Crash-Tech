@@ -10,7 +10,7 @@ typedef struct victime{
 }Victime;
 
 typedef struct vehicule{
-  Victime n;
+  Victime* n;
   int id; // vehicule id;
   int trajet;
   struct vehicule* suiv;
