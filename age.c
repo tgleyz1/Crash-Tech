@@ -167,36 +167,7 @@ Age* remplirfichier( FILE* f ){
 
 
 
-void test( Age* page ){
 
-
-	Age* p = page;
-
-
-	while( p != NULL ){
-
-	printf( " voici les données des gens ayant %d ans : \nnombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n nb de pietons %d \n nb de personnes tot %d \n", p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> tot );
-
-	p = p -> suivant; 
-
-	}
-}
-
-int main(){
-
-
-	Age* page = malloc(sizeof(Age));
-
-	FILE *fichier= fopen("cy_crash_tech_big_shuffled.csv", "r");
-	if(fichier==NULL){
-		printf("erreur ouverture fichier \n");
-		exit(1);
-	}
-	page = remplirfichier( fichier );
-	test(page);
-
-	return 0;
-}
 
 
 
