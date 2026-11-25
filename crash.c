@@ -78,3 +78,30 @@ pArbre rotationG(pArbre a){
     eqA=a->eq;
     return a;
 }
+
+pArbre doubleRotationD(pArbre a){
+    a->fg=rotationG(a->fg);
+    a=rotationD(a);
+    return a;
+}
+
+pArbre doubleRotationG(pArbre a){
+    a->fg=rotationD(a->fd);
+    a=rotationG(a);
+    return a;
+}
+
+pArbre equilibrage(pArbre a){
+    if(a->eq ==2){
+        if(a->fd->eq == -1){
+            return doubleRotationG(a);
+        }
+        return rotationG(a);
+    }else if(a->eq == -2){
+        if(a->fg->eq == 1){
+            return doubleRotationD(a);
+        }
+        return rotationD(a);
+    }
+}
+
