@@ -106,3 +106,7 @@ pArbre equilibrage(pArbre a){
     }
 }
 
+char * anneeId(int annee, int id){
+    char anneeid[TAILLE];
+    snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
+}
