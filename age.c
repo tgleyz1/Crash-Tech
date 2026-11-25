@@ -10,7 +10,7 @@ typedef struct age {        // structure age comprenant les stats des accdient s
 	int nbpassagers;
 	int nbconducteurs;
 	int nbpietons;
-	int totpers;
+	int tot;
 
 struct age* suivant;
 
