@@ -1,1 +1,80 @@
 #include'crash.h'
+
+  Victime * creationVictime(int type, int genre, int age, int gravite){
+    Victime n=malloc(sizeof(Victime));
+    if(n==NULL){
+        exit(1);
+    }
+    n->type=type;
+    n->genre=genre;
+    n->age=age;
+    n->gravite=gravite;
+    n->suiv=NULL;
+    return n;
+}
+
+Vehicule *creationVehicule(Victime* v, int id, int trajet){
+    Vehicule * nouveau=malloc(sizeof(Vehicule));
+    if(nouveau==NULL){
+        exit(1);
+    }
+    nouveau->n=v;
+    nouveau->id=id;
+    nouveau->trajet=trajet;
+    nouveau->suiv=NULL;
+    return n;
+}
+
+pArbre creationAVL(Vehicule *v){
+    pArbre n=malloc(sizeof(Arbre));
+    if(n==NULL){
+        exit(1);
+    }
+    n->v=v;
+    n->fg=NULL;
+    n->fd=NULL;
+    n->eq=0;
+    return n;
+}
+
+int max(int a,int b){
+    return a>b ? a:b;
+}
+
+int min(int a, int b, int c){
+    if(a<=b && a<=c) return a;
+    if(b<=a && b<=c) return b;
+    return c;
+}
+
+pArbre rotationD(pArbre a){
+    pArbre pivot = NULL;
+    int eqA;
+    int eqP;
+    pivot = a->fg;
+    a->fg=pivot->fd;
+    pivot->fd=a;
+    eqA = a->eq;
+    eqP = pivot->eq;
+    a->eq = eqP-max(eqP,0)+1;
+    pivot->eq = min(eqA+2,eqP+eqA+2,eqP+1);
+    a=pivot;
+    eqA=a->eq;
+    return a;
+}
+
+pArbre rotationG(pArbre a){
+    pArbre pivot = NULL;
+    int eqA;
+    int eqP;
+    pivot = a->fd;
+    a->fd=pivot->fg;
+    pivot->fg=a;
+    eqA = a->eq;
+    eqP = pivot->eq;
+    a->eq = eqP-max(eqP,0)-1;
+    pivot->eq = min(eqA-2,eqP+eqA-2,eqP-1);
+    a=pivot;
+    eqA=a->eq;
+    return a;
+}
