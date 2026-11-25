@@ -25,11 +25,12 @@ Vehicule *creationVehicule(Victime* v, int id, int trajet){
     return n;
 }
 
-pArbre creationAVL(Vehicule *v){
+pArbre creationAVL(Vehicule *v, char* nom){
     pArbre n=malloc(sizeof(Arbre));
     if(n==NULL){
         exit(1);
     }
+    strcpy(n->nom,nom);
     n->v=v;
     n->fg=NULL;
     n->fd=NULL;
