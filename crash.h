@@ -38,3 +38,4 @@ pArbre rotationG(pArbre a);
 pArbre doubleRotationD(pArbre a);
 pArbre doubleRotationG(pArbre a);
 pArbre equilibrage(pArbre a);
+char* anneeId(int annee,int id):
