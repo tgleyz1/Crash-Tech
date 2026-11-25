@@ -25,3 +25,10 @@ typedef struct arbre{
 
 typedef Arbre* pArbre;
 
+Victime * creationVictime(int type, int genre, int age, int gravite);
+Vehicule *creationVehicule(Victime* v, int id, int trajet);
+pArbre creationAVL(Vehicule *v);
+int max(int a,int b);
+int min(int a, int b, int c);
+pArbre rotationD(pArbre a);
+pArbre rotationG(pArbre a);
