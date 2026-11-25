@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#define TAILLE 1000
 
 typedef struct victime{
   int type; // type d'usager de la route au moment de l'accident
@@ -18,6 +20,7 @@ typedef struct vehicule{
 
 typedef struct arbre{
   Vehicule* v;
+  char nom[TAILLE];
   int eq;
   struct arbre* fg;
   struct arbre* fd;
@@ -27,7 +30,7 @@ typedef Arbre* pArbre;
 
 Victime * creationVictime(int type, int genre, int age, int gravite);
 Vehicule *creationVehicule(Victime* v, int id, int trajet);
-pArbre creationAVL(Vehicule *v);
+pArbre creationAVL(Vehicule *v,char nom[TAILLE]);
 int max(int a,int b);
 int min(int a, int b, int c);
 pArbre rotationD(pArbre a);
