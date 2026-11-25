@@ -1,4 +1,4 @@
-#include'crash.h'
+#include"crash.h"
 
   Victime * creationVictime(int type, int genre, int age, int gravite){
     Victime n=malloc(sizeof(Victime));
