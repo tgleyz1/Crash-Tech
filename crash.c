@@ -25,7 +25,7 @@ Vehicule *creationVehicule(Victime* v, int id, int trajet){
     return n;
 }
 
-pArbre creationAVL(Vehicule *v, char nom[TAILLE]){
+pArbre creationNoeud(Vehicule *v, char nom[TAILLE]){
     pArbre n=malloc(sizeof(Arbre));
     if(n==NULL){
         exit(1);
