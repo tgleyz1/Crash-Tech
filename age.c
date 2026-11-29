@@ -14,7 +14,7 @@ typedef struct age {        // structure age comprenant            les stats des
 	int nbpietons;
 	int tot;
 	int nbhommespietons;
-	int nbemmespietonnes;
+	int nbfemmespietonnes;
 	int nbhommespassagers;
 	int nbfemmespassageres;
 	int nbhommesconducteurs;
@@ -36,7 +36,7 @@ Age* remplirfichier( FILE* f ){
 		page -> tot = 0;
 		page -> suivant = NULL;
 	 	page ->	nbhommespietons = 0;
-		page -> nbemmespietonnes = 0;
+		page -> nbfemmespietonnes = 0;
 		page ->	 nbhommespassagers = 0;
 	    page ->  nbfemmespassageres = 0;
 		page ->  nbhommesconducteurs = 0;
@@ -114,10 +114,12 @@ switch ( profil ){
 		break;
 	} 
 	
-		
-
 	page -> tot += 1;
 	} 
+	
+	
+	
+	
 	else {
 	
 	int verif = 0;
@@ -132,20 +134,43 @@ switch ( profil ){
 		if ( verif == 1 ){
 	
 	switch ( genre ){
-	case 1 : test -> nbhommes += 1;
+	case 1 : 
+switch ( profil ){
+	case 1 :
+		test -> nbconducteurs += 1;
+		test -> nbhommesconducteurs += 1;
 	break;
-	case 2 : test -> nbfemmes += 1;
+	case 2 : 
+		test -> nbpassagers += 1;
+		test -> nbhommespassagers += 1;
 	break;
-	} 
-	switch ( profil ){
-	case 1 : test -> nbconducteurs += 1;
+	case 3 :
+		test -> nbpietons += 1;
+		test -> nbhommespietons += 1;
 	break;
-	case 2 : test -> nbpassagers += 1;
+}	test -> nbhommes += 1;
 	break;
-	case 3 : test -> nbpietons += 1;
+	
+		case 2 :
+		
+		switch ( profil ){
+	case 1 :
+		test -> nbconducteurs += 1;
+		test -> nbfemmesconductrices += 1;
 	break;
-	} 
-	test -> tot += 1;
+	case 2 : 
+		test -> nbpassagers += 1;
+		test -> nbfemmespassageres += 1;
+	break;
+	case 3 :
+		test -> nbpietons += 1;
+		test -> nbfemmespietonnes += 1;
+	break;
+}
+		
+		test -> nbfemmes += 1;
+		break;
+	} test -> tot += 1;
 	}
 	
 	else { 
@@ -160,20 +185,50 @@ switch ( profil ){
 	new->nbpietons = 0;
 	new->tot = 0;
 	new->suivant = NULL;
+	new ->	nbhommespietons = 0;
+	new -> nbfemmespietonnes = 0;
+	new ->	 nbhommespassagers = 0;
+	new ->  nbfemmespassageres = 0;
+	new ->  nbhommesconducteurs = 0;
+	new ->  nbfemmesconductrices = 0;
 	
 	switch ( genre ){
-	case 1 : new -> nbhommes += 1;
+	case 1 : 
+switch ( profil ){
+	case 1 :
+		new -> nbconducteurs += 1;
+		new -> nbhommesconducteurs += 1;
 	break;
-	case 2 : new -> nbfemmes += 1;
+	case 2 : 
+		new -> nbpassagers += 1;
+		new -> nbhommespassagers += 1;
 	break;
-	} 
-	switch ( profil ){
-	case 1 : new -> nbconducteurs += 1;
+	case 3 :
+		new -> nbpietons += 1;
+		new -> nbhommespietons += 1;
 	break;
-	case 2 : new -> nbpassagers += 1;
+}	new -> nbhommes += 1;
 	break;
-	case 3 : new -> nbpietons += 1;
+	
+		case 2 :
+		
+		switch ( profil ){
+	case 1 :
+		new -> nbconducteurs += 1;
+		new -> nbfemmesconductrices += 1;
 	break;
+	case 2 : 
+		new -> nbpassagers += 1;
+		new -> nbfemmespassageres += 1;
+	break;
+	case 3 :
+		new -> nbpietons += 1;
+		new -> nbfemmespietonnes += 1;
+	break;
+}
+		
+		new -> nbfemmes += 1;
+		break;
 	} 
 
 	new -> tot += 1;
