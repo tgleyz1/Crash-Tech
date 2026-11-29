@@ -13,7 +13,12 @@ typedef struct age {        // structure age comprenant            les stats des
 	int nbconducteurs;
 	int nbpietons;
 	int tot;
-
+	int nbhommespietons;
+	int nbemmespietonnes;
+	int nbhommespassagers;
+	int nbfemmespassageres;
+	int nbhommesconducteurs;
+	int nbfemmesconductrices;
 struct age* suivant;
 
 }Age;
@@ -30,6 +35,12 @@ Age* remplirfichier( FILE* f ){
 		page -> nbconducteurs = 0;
 		page -> tot = 0;
 		page -> suivant = NULL;
+	 	page ->	nbhommespietons = 0;
+		page -> nbemmespietonnes = 0;
+		page ->	 nbhommespassagers = 0;
+	    page ->  nbfemmespassageres = 0;
+		page ->  nbhommesconducteurs = 0;
+		page ->  nbfemmesconductrices = 0;
 		
 		if ( f == NULL ){
 		printf("fichier vide... \n");
@@ -49,6 +60,7 @@ Age* remplirfichier( FILE* f ){
 		char ligne[1000];
 		
 		
+		
 		fgets(ligne, sizeof(ligne), f);
 		
 
@@ -64,18 +76,45 @@ Age* remplirfichier( FILE* f ){
 
 	page -> age = age; 
 	switch ( genre ){
-	case 1 : page -> nbhommes += 1;
+	case 1 : 
+switch ( profil ){
+	case 1 :
+		page -> nbconducteurs += 1;
+		page -> nbhommesconducteurs += 1;
 	break;
-	case 2 : page -> nbfemmes += 1;
+	case 2 : 
+		page -> nbpassagers += 1;
+		page -> nbhommespassagers += 1;
+	break;
+	case 3 :
+		page -> nbpietons += 1;
+		page -> nbhommespietons += 1;
+	break;
+}	page -> nbhommes += 1;
+	break;
+	
+		case 2 :
+		
+		switch ( profil ){
+	case 1 :
+		page -> nbconducteurs += 1;
+		page -> nbfemmesconductrices += 1;
+	break;
+	case 2 : 
+		page -> nbpassagers += 1;
+		page -> nbfemmespassageres += 1;
+	break;
+	case 3 :
+		page -> nbpietons += 1;
+		page -> nbfemmespietonnes += 1;
+	break;
+}
+		
+		page -> nbfemmes += 1;
+		break;
 	} 
-	switch ( profil ){
-	case 1 : page -> nbconducteurs += 1;
-	break;
-	case 2 : page -> nbpassagers += 1;
-	break;
-	case 3 : page -> nbpietons += 1;
-	break;
-	} 
+	
+		
 
 	page -> tot += 1;
 	} 
@@ -166,18 +205,18 @@ Age* remplirfichier( FILE* f ){
 }
 
 
-int compternbtotpers( Age* a){          // parcours chaque age pour compter le nombre total de personnes impliquées dans les crash
-    
-    Age*p = a;
-    int count;
-    
-    while ( p != NULL){
-        
-        count += p -> tot;
-        p = p -> suivant;
-    } 
-     free(p);
-     return count;
+int compternbtotpers( Age* a) {       // compte le nombre total de personnes impliquées dans les crash
+     Age* p = a;
+    int count = 0;
+
+    while (p != NULL) {
+        if (p->age != 1000) {
+            count += p->tot;
+        }
+        p = p->suivant;
+    }
+
+    return count;
 }
 
 
