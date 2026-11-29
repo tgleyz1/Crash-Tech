@@ -304,7 +304,22 @@ int stats_age_filtre( Age* liste, int age_cible, int genre, int profil) {
 
 
 
+int total_avec1filtre(Age* liste, int genre, int profil) {     // renvoie la somme des victimes concernées par le filtre que l'utilisateur à choisi
+    int somme = 0;
+    Age* cour = liste;
 
+    while (cour != NULL) {
+        if (cour->age != 1000) {
+            int val = stats_age_filtre(liste, cour->age, genre, profil);
+            if (val > 0) {
+                somme += val;
+            }
+        }
+        cour = cour->suivant;
+    }
+
+    return somme;
+}
 
 
 
