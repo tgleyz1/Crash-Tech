@@ -166,6 +166,36 @@ Age* remplirfichier( FILE* f ){
 }
 
 
+int compternbtotpers( Age* a){          // parcours chaque age pour compter le nombre total de personnes impliquées dans les crash
+    
+    Age*p = a;
+    int count;
+    
+    while ( p != NULL){
+        
+        count += p -> tot;
+        p = p -> suivant;
+    } 
+     free(p);
+     return count;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
