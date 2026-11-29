@@ -72,7 +72,7 @@ Age* remplirfichier( FILE* f ){
 	age = annee - naissance;
 	 // calcule l'age
 
-	if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant
+	if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant on remplit le premier chainon avec les données qu'on vient de scanner
 
 	page -> age = age; 
 	switch ( genre ){
