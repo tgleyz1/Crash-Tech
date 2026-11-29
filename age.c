@@ -274,7 +274,33 @@ int compternbtotpers( Age* a) {       // compte le nombre total de personnes imp
     return count;
 }
 
+int stats_age_filtre( Age* liste, int age_cible, int genre, int profil) {
+     Age* cour = liste;
 
+    while (cour != NULL) {
+        if (cour->age == age_cible && cour->age != 1000) {
+            if (genre == 1 && profil == 1) return cour->nbhommesconducteurs;
+            if (genre == 1 && profil == 2) return cour->nbhommespassagers;
+            if (genre == 1 && profil == 3) return cour->nbhommespietons;
+
+            if (genre == 2 && profil == 1) return cour->nbfemmesconductrices;
+            if (genre == 2 && profil == 2) return cour->nbfemmespassageres;
+            if (genre == 2 && profil == 3) return cour->nbfemmespietonnes;
+
+            if (genre == 1) return cour->nbhommes;
+            if (genre == 2) return cour->nbfemmes;
+
+            if (profil == 1) return cour->nbconducteurs;
+            if (profil == 2) return cour->nbpassagers;
+            if (profil == 3) return cour->nbpietons;
+
+            return cour->tot;
+        }
+        cour = cour->suivant;
+    }
+
+    return -1; // si L'age demandé n'a aucune victime recensée
+}
 
 
 
