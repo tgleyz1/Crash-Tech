@@ -1,10 +1,13 @@
 all: exe
 
-main.o: main.c crash.h
+main.o: main.c crash.h annee.h 
   gcc -c main.c -o main.o
 
 annee.o: annee.c crash.h
   gcc -c annee.c -o annee.o
 
-exe: annee.o 
-  gcc annee.o -o exe
+age.o: age.c crash.h
+  gcc -c age.c -o age.o
+
+exe: annee.o main.o age.o
+  gcc annee.o main.o age.o -o exe
