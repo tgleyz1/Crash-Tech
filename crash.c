@@ -117,6 +117,8 @@ pArbre equilibrage(pArbre a){
 char * anneeId(int annee, int id){
     char anneeid[TAILLE];
     snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
+    //La fonction snprintf sert à fabriquer une chaîne de caractères à partir de variables, 
+    //sans risquer de faire planter le programme en dépassant la mémoire réservée.
     return anneeid;
 }
 
