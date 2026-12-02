@@ -74,10 +74,6 @@ Age* remplirfichier( FILE* f ){
 	
 	if ( naissance != 0 ){
 	age = annee - naissance;
-	if (age > 119){
-		printf(" annee %d naissance %d \n", annee, naissance);
-		printf(" \n ! un vieux ligne %d \n\n ", nmb_ligne);
-	}
 	 // calcule l'age
 
 	if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant on remplit le premier chainon avec les données qu'on vient de scanner
@@ -128,65 +124,11 @@ switch ( profil ){
 	
 	
 	
-	else {@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
+	else {
 	
 	int verif = 0;
 	Age* test = page;
-	while( test != NULL) {@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
+	while( test != NULL) {
 	
 		if (  test -> age == age ){  //si l'age est égal à celui du chainon 
 		verif = 1;
@@ -318,9 +260,10 @@ switch ( profil ){
 
 }
 }
-	nmb_ligne++;
 	}return page;
 }
+
+
 
 
 int compternbtotpers( Age* a) {       // compte le nombre total de personnes impliquées dans les crash
@@ -345,35 +288,7 @@ int compternbtotpers( Age* a) {       // compte le nombre total de personnes imp
 
 
 int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // retourne la donnée que l'utilsateur a choisi pour un certain age
-     Age* cour = liste;
-@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
+     
     while (cour != NULL) {
         if (cour->age == age_choisi && cour->age != 1000) {
             if (genre == 1 && profil == 1) return cour->nbhommesconducteurs;
@@ -386,34 +301,6 @@ int** creationTableau(FILE* f) {
 
             if (genre == 1 && profil == 0) return cour->nbhommes;
             if (genre == 2 && profil == 0) return cour->nbfemmes;
-@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
             if (profil == 1 && genre == 0) return cour->nbconducteurs;
             if (profil == 2 && genre == 0) return cour->nbpassagers;
             if (profil == 3 && genre == 0) return cour->nbpietons;
@@ -433,60 +320,7 @@ int** creationTableau(FILE* f) {
 
 
 
-
-int total_avec1filtre(Age* liste, int genre, int profil) {     // renvoie la somme des victimes concernées par le filtre que l'utilisateur à choisi
-    int somme = 0;
-    Age* cour = liste;
-
-    while (cour != NULL) {
-        if (cour->age != 1000) {
-            int val = stats_age_filtre(liste, cour->age, genre, profil);
-            if (val > 0) {
-                somme += val;
-            }
-        }
-        cour = cour->suivant;
-    }
-
-    return somme;
-}
-
-
-
-@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
-
-
-
-
 void test( Age* page ){
-
 
 	Age* p = page;
 
@@ -552,88 +386,7 @@ void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {
  }else {
  
  printf(" entre %d et %d ans, le pourcentage de victimes hommes est %f \n\n", debut, fin, stat );
- }@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
+ }
  
  } else if(genre == 2 ){
  
@@ -643,34 +396,7 @@ int** creationTableau(FILE* f) {
  } else if ( profil == 2){
  
  printf(" entre %d et %d ans, le pourcentage de victimes femme passageres est %f \n\n", debut, fin, stat );
- }@@ -1,93 +1,558 @@
-#include"annee.h"
-#include <stdio.h>
-#include <stdlib.h>
-
-//20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
-//annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
-
-//fonction max pour trouver l'ID max de collision 
-int max(int a, int b){
-	return a>b ? a : b;
-}
-
-int** creationTableau(FILE* f) {
-	if(f == NULL) exit(EXIT_FAILURE);
-	//le programme s'est terminé sur un échec ou une erreur 
-	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 
-	//au système d'exploitation
-	int **tab = malloc(sizeof(int*)*LIGNE);
-    if(tab == NULL){
-        exit(EXIT_FAILURE);
-    }
-
-	for(int i = 0; i < LIGNE; i++){
-    	tab[i] = malloc(sizeof(int)*COL);
-    	if (tab[i] == NULL){
-        	exit(EXIT_FAILURE);
+ }
  else if ( profil == 3 ) {
  
  printf(" entre %d et %d ans, le pourcentage de victimes femme pietonnes est %f \n\n", debut, fin, stat );
@@ -698,15 +424,6 @@ int** creationTableau(FILE* f) {
  debut += pas;
  }
  }
- 
- 
- 
- 
- 
- 
- 
- 
- 
  
  
  
