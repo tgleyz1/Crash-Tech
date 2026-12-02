@@ -4,14 +4,14 @@ Valentin GIL-THELLIER, Thaïs GLEYZOLLE, Déborah DAUVERGNE MI-4 A
 Rapport Projet crashTech
 
 
-	I) Répartion du travail :
+	I) Répartion du travail 
 
 - Valentin : _Partie 2 AGE_DATA en entier + aide Partie 3 à la fin
 - Thaïs : _Partie 1 YEAR_DATA + Partie 3 CRASH_DATA + programme principal + Makefile
 - Déborah : _Partie 1 YEAR_DATA + Partie 3 CRASH_DATA + Rapport
 
 
-	II) Emploi du temps (mardi : 1h30, mercredi : 3h, week-end) :
+	II) Emploi du temps (mardi : 1h30, mercredi : 3h, week-end) 
 
 > semaine 1 (16 au 22 novembre) : 
 
@@ -50,4 +50,4 @@ Ajout de commentaires dans les fonction (Deborah)
 
 
 
-	III) Limitations du projet : 
+	III) Limitations du projet 
