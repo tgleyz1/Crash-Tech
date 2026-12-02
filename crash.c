@@ -1,13 +1,17 @@
-#include"crash.h"
+#include "crash.h"
 
-  Victime * creationVictime(int type, int genre, int age, int gravite){
+int age(int annee_accident, int annee_naissance){
+    return annee_accident-annee_naissance;
+}
+
+Victime * creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
     Victime n=malloc(sizeof(Victime));
     if(n==NULL){
         exit(1);
     }
     n->type=type;
     n->genre=genre;
-    n->age=age;
+    n->age=age(annee_accident,annee_naissance);
     n->gravite=gravite;
     n->suiv=NULL;
     return n;
@@ -25,7 +29,7 @@ Vehicule *creationVehicule(Victime* v, int id, int trajet){
     return n;
 }
 
-pArbre creationNoeud(Vehicule *v, char nom[TAILLE]){
+pArbre creationAVL(Vehicule *v, char nom[TAILLE]){
     pArbre n=malloc(sizeof(Arbre));
     if(n==NULL){
         exit(1);
@@ -109,5 +113,9 @@ pArbre equilibrage(pArbre a){
 char * anneeId(int annee, int id){
     char anneeid[TAILLE];
     snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
-  return anneeid;
+    return anneeid;
 }
+
+
+
+
