@@ -1,23 +1,50 @@
-Rapport Projet crashTech - Valentin GIL-THELLIER, Thaïs GLEYZOLLE, Déborah DAUVERGNE
+Valentin GIL-THELLIER, Thaïs GLEYZOLLE, Déborah DAUVERGNE MI-4 A
 
-Répartion du travail 
+
+Rapport Projet crashTech
+
+
+	I) Répartion du travail :
+
 - Valentin : _Partie 2 AGE_DATA en entier + aide Partie 3 à la fin
-- Thaïs : _Partie 1 YEAR_DATA + Partie 3 + programme principal
-- Déborah : _Partie 1 YEAR_DATA + Partie 3 + Rapport
+- Thaïs : _Partie 1 YEAR_DATA + Partie 3 CRASH_DATA + programme principal + Makefile
+- Déborah : _Partie 1 YEAR_DATA + Partie 3 CRASH_DATA + Rapport
 
-Emploi du temps : 
 
-- semaine 1 (16 au 22 novembre) : 
-  mardi : creation du lien git hub, lecture du sujet et on a essayé de comprendre le sujet 
-  (Plus que ce qu'on avait déjà compris en CM)
-  mercredi : répartition du travail
- _ Thaïs & Deborah pour la partie 2
- _ Valentin pour la partie 3
+	II) Emploi du temps (mardi : 1h30, mercredi : 3h, week-end) :
 
-- semaine 2 (23 au 29 novembre) :
+> semaine 1 (16 au 22 novembre) : 
 
-- semaine 3 (30 novembre au 6 decembre) :
+→ mardi : création du lien Git hub, lecture du sujet et on a essayé de comprendre le sujet 
+(Plus que ce qu'on avait déjà compris en CM)
+→ mercredi : répartition du travail
+ 	1. Thaïs & Déborah pour la partie 1 ; difficultés pour la mise en forme du tableau (pour comprendre)
+	 2.Valentin pour la partie 2
+→ week-end : Création du Makefile (Thaïs)
+Avancée de la partie 1(Déborah)
 
-- semaine 4 (7 au 13 decembre) :
+> semaine 2 (23 au 29 novembre) : 
 
-Limitations du projet : 
+→ mardi : finalisation de la partie 1, et on a réussi à la compiler (Thaïs et Déborah)
+suite de la partie 2 (Valentin)
+→ mercredi : écriture des fonctions de base pour l’AVL, pour la partie 3 et création des structures en lien avec le sujet (Thaïs et Déborah)
+réflexion sur l’écriture de l’année combinée avec le collision ID pour pouvoir le mettre dans le nœud et l’afficher par la suite
+suite de la partie 2 et première réussite de compilation
+→ week-end : résolution de certains problèmes dans le code de la partie 2/ limites qu’il y avait (Valentin)
+
+> semaine 3 (30 novembre au 6 décembre) :
+
+→ mardi : réglage de problèmes dans la partie 2 (Valentin)
+Avancement de l’avl + moment de réflexion sur la manière de s’y prendre (Thaïs et Déborah)
+Création du rapport et début des écrits (Déborah)
+→ Mercredi : Réglage de certains dysfonctionnements dans la partie 1 en rapport avec l’affichage (Valentin)Création de nouvelles fonctions pour la partie 3, difficulté sur l’ajout des chainons (des listes victimes et véhicules) dans l’avl et l’insertion des nœuds donc réflexion sur cela(Thaïs et Déborah)
+Amelioration Makefile avec cours en live (Thaïs)
+Avancée du rapport en même temps (Déborah)
+→ week-end : 
+
+
+> semaine 4 (7 au 13 décembre) :
+
+
+
+	III) Limitations du projet : 
