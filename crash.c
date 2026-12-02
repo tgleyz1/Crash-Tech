@@ -1,5 +1,6 @@
 #include "crash.h"
 
+//fonction qui calcul l'age qu'avait l'individu lors de l'accident 
 int age(int annee_accident, int annee_naissance){
     return annee_accident-annee_naissance;
 }
@@ -110,6 +111,9 @@ pArbre equilibrage(pArbre a){
     }
 }
 
+//creation d'une chaine de caractère qui combine annee et id afin de
+//les stocker dans les noeuds et de pouvoir les afficher ensemble par 
+//la suite 
 char * anneeId(int annee, int id){
     char anneeid[TAILLE];
     snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
