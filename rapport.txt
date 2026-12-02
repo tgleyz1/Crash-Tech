@@ -42,6 +42,7 @@ Création de nouvelles fonctions pour la partie 3, difficulté sur l’ajout des
 et l’insertion des nœuds donc réflexion sur cela(Thaïs et Déborah)
 Amelioration Makefile avec cours en live (Thaïs)
 Avancée du rapport en même temps (Déborah)
+Ajout de commentaires dans les fonction (Deborah)
 → week-end : 
 
 
