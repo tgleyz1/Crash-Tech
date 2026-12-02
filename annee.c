@@ -88,6 +88,6 @@ void consultationStatistique(int **tab){
 	//verifier si cela libère bien la mémoire du tableau à la fin
 	for(int i = 0; i<LIGNE; i++){
 		free(tab[i]);
-		}
-	free(tab);
 	}
+	free(tab);
+}
