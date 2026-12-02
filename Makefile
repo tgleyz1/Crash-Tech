@@ -1,13 +1,20 @@
-all: exe
+all : exe
 
-main.o: main.c crash.h annee.h 
-  gcc -c main.c -o main.o
+main.o : main.c age.h annee.h crash.h
+  gcc -o main.o -c main.c
 
-annee.o: annee.c crash.h
-  gcc -c annee.c -o annee.o
+annee.o : annee.c annee.h
+  gcc -o annee.o -c annee.c
 
-age.o: age.c crash.h
-  gcc -c age.c -o age.o
+age.o : age.c age.h
+  gcc -o age.o -c age.c
 
-exe: annee.o main.o age.o
-  gcc annee.o main.o age.o -o exe
+crash.o : crash.c crash.h
+  gcc -o crash.o -c crash.c
+
+exe : age.o annee.o crash.o main.o
+  gcc age.o annee.o crash.o main.o -o exe
+
+clean : 
+  rm exe 
+  rm *.o
