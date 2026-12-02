@@ -1,3 +1,7 @@
+#include"crash.h"
+#include"annee.h"
+#include"age.h"
+
 int main(int argc, char ** argv){
 
 	switch (argv[1]){
