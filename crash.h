@@ -40,3 +40,5 @@ pArbre doubleRotationD(pArbre a);
 pArbre doubleRotationG(pArbre a);
 pArbre equilibrage(pArbre a);
 char* anneeId(int annee,int id);
+Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite);
+Vehicule *ajoutvehicule(Vehicule *vehicule, int vehicule_id, int trajet, Victime* v);
