@@ -28,6 +28,7 @@ typedef struct arbre{
 
 typedef Arbre* pArbre;
 
+int age(int annee_accident, int annee_naissance);
 Victime * creationVictime(int type, int genre, int age, int gravite);
 Vehicule *creationVehicule(Victime* v, int id, int trajet);
 pArbre creationNoeud(Vehicule *v,char nom[TAILLE]);
@@ -38,4 +39,4 @@ pArbre rotationG(pArbre a);
 pArbre doubleRotationD(pArbre a);
 pArbre doubleRotationG(pArbre a);
 pArbre equilibrage(pArbre a);
-char* anneeId(int annee,int id):
+char* anneeId(int annee,int id);
