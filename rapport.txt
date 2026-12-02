@@ -37,7 +37,9 @@ suite de la partie 2 et première réussite de compilation
 → mardi : réglage de problèmes dans la partie 2 (Valentin)
 Avancement de l’avl + moment de réflexion sur la manière de s’y prendre (Thaïs et Déborah)
 Création du rapport et début des écrits (Déborah)
-→ Mercredi : Réglage de certains dysfonctionnements dans la partie 1 en rapport avec l’affichage (Valentin)Création de nouvelles fonctions pour la partie 3, difficulté sur l’ajout des chainons (des listes victimes et véhicules) dans l’avl et l’insertion des nœuds donc réflexion sur cela(Thaïs et Déborah)
+→ Mercredi : Réglage de certains dysfonctionnements dans la partie 1 en rapport avec l’affichage (Valentin)
+Création de nouvelles fonctions pour la partie 3, difficulté sur l’ajout des chainons (des listes victimes et véhicules) dans l’avl 
+et l’insertion des nœuds donc réflexion sur cela(Thaïs et Déborah)
 Amelioration Makefile avec cours en live (Thaïs)
 Avancée du rapport en même temps (Déborah)
 → week-end : 
