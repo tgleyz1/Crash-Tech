@@ -120,6 +120,23 @@ char * anneeId(int annee, int id){
     return anneeid;
 }
 
+//creation d'une liste chainée de victimes
+Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite){
+    Victime *n = creationVictime(type,genre,age,gravite);
+    if(n == NULL) exit(EXIT_FAILURE);
+    n->suiv=v;
+    return n;
+}
+
+//creation d'une liste chainée de véhicules dans un noeud
+Vehicule *ajoutvehicule(Vehicule *vehicule, int vehicule_id, int trajet, Victime* v){
+    Vehicule *n = creationVehicule(v, vehicule_id, trajet);
+    if(n == NULL) exit(EXIT_FAILURE);
+    n->suiv=vehicule;
+    return n;
+}
+
+
 
 
 
