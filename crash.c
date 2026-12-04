@@ -138,6 +138,36 @@ Vehicule *ajoutvehicule(Vehicule *vehicule, int vehicule_id, int trajet, Victime
     return n;
 }
 
+pArbre insertionAVL(pArbre a, int e, int *h){
+	if(a == NULL){
+		*h = 1;
+		return creationChainon(e);
+	}
+	else if(e < a->elmt){
+		a->fg = insertionAVL(fg->a,e,h);
+		*h = -*h
+	}else if(e > a->elmt){
+		a->fd = insertion->AVL(fd->a,e,h);
+	}else{
+		*h = 0;
+		return a;
+	}
+	if(*h != 0){
+		a->eq = a->eq + *h;
+		a = equilibrageAVL(a);
+		if(a->eq == 0){
+			*h = 0;
+		}else{
+			*h = 1;
+		}
+	}
+	return a;
+}
+
+
+
+
+
 
 
 
