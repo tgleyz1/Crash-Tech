@@ -6,7 +6,7 @@ int age(int annee_accident, int annee_naissance){
 }
 
 Victime * creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
-    Victime n=malloc(sizeof(Victime));
+    Victime *n=malloc(sizeof(Victime));
     if(n==NULL){
         exit(1);
     }
@@ -131,24 +131,39 @@ Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite){
 }
 
 //creation d'une liste chainée de véhicules dans un noeud
-Vehicule *ajoutvehicule(Vehicule *vehicule, int vehicule_id, int trajet, Victime* v){
+Vehicule *ajoutVehicule(Vehicule *vehicule,victime *victime, int vehicule_id, int trajet, Victime* v){
     Vehicule *n = creationVehicule(v, vehicule_id, trajet);
     if(n == NULL) exit(EXIT_FAILURE);
     n->suiv=vehicule;
+	while(vehicule->victime != NULL){
+		if(vehicule->victime == victime){
+			return n;
+		}
+		vehicule->victime = vehicule ->victime->suiv
+	}
+	vehicule->victime->suiv = victime;
     return n;
 }
 
-pArbre insertionAVL(pArbre a, int e, int *h){
+//Insertion de l'AVL avec équilibrage comme vu en cours
+pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	if(a == NULL){
 		*h = 1;
-		return creationChainon(e);
+		return creationAVL(vehicule, nom);
 	}
-	else if(e < a->elmt){
-		a->fg = insertionAVL(fg->a,e,h);
+	//strcmp compare deux chaînes de caractères renvoie 0 si elles sont égales,
+	//un nombre négatif si la première est plus petite, 
+	//un nombre positif si elle est plus grande 
+	else if(strcmp(nom, a->nom) < 0){
+		a->fg = insertionAVL(a->fg, nom, vehicule, h);
 		*h = -*h
-	}else if(e > a->elmt){
-		a->fd = insertion->AVL(fd->a,e,h);
+	}else if(strcmp(nom, a->nom) > 0){
+		a->fd = insertion->AVL(a->fd, nom, vehicule, h);
 	}else{
+		if (vehicule != NULL) {
+            v->suiv = a->v;
+            a->v = v;
+        }
 		*h = 0;
 		return a;
 	}
@@ -162,6 +177,45 @@ pArbre insertionAVL(pArbre a, int e, int *h){
 		}
 	}
 	return a;
+}
+
+// nom = annee + id
+pArbre rechercherAVL(pArbre a, char *nom) {
+    if (a == NULL) {
+        return NULL;
+    }
+    if (strcmp(nom, a->nom) < 0) {
+        return rechercherAVL(a->fg, nom);
+    } else if (strcmp(cle, a->nom) > 0) {
+        return rechercherAVL(a->fd, nom);
+    } else {
+        return a;
+    }
+}
+
+void afficherAccident(pArbre a) {
+    if (noeud == NULL) {
+        printf("Aucun accident trouve.\n");
+        return;
+    }
+
+    printf("Accident : %s\n", a->nom);
+    Vehicule *v = a->v;
+
+    while (v != NULL) {
+        printf("- Vehicule ID : %d | Trajet : %d\n", v->id, v->trajet);
+
+        Victime *victime = v->n;
+        if (victime == NULL) {
+            printf("Aucune victime associee.\n");
+        }
+        while (victime != NULL) {
+            printf("Victime :\n\nAge : %d | Genre : %d | Gravite : %d\n",
+                   victime->age, victime->genre, victime->gravite);
+            victime = victime->suiv;
+        }
+        v = v->suiv;
+    }
 }
 
 
