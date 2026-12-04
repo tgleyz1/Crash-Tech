@@ -131,17 +131,17 @@ Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite){
 }
 
 //creation d'une liste chainée de véhicules dans un noeud
-Vehicule *ajoutVehicule(Vehicule *vehicule,victime *victime, int vehicule_id, int trajet, Victime* v){
+Vehicule *ajoutVehicule(Vehicule *vehicule,Victime *victime, int vehicule_id, int trajet, Victime* v){
     Vehicule *n = creationVehicule(v, vehicule_id, trajet);
     if(n == NULL) exit(EXIT_FAILURE);
     n->suiv=vehicule;
-	while(vehicule->victime != NULL){
-		if(vehicule->victime == victime){
+	while(vehicule->n->suiv != NULL){
+		if(vehicule->n == victime){
 			return n;
 		}
-		vehicule->victime = vehicule ->victime->suiv
+		vehicule->n = vehicule->n->suiv
 	}
-	vehicule->victime->suiv = victime;
+	vehicule->n->suiv = victime;
     return n;
 }
 
@@ -149,18 +149,18 @@ Vehicule *ajoutVehicule(Vehicule *vehicule,victime *victime, int vehicule_id, in
 pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	if(a == NULL){
 		*h = 1;
-		return creationAVL(vehicule, nom);
+		return creationAVL(v, nom);
 	}
 	//strcmp compare deux chaînes de caractères renvoie 0 si elles sont égales,
 	//un nombre négatif si la première est plus petite, 
 	//un nombre positif si elle est plus grande 
 	else if(strcmp(nom, a->nom) < 0){
-		a->fg = insertionAVL(a->fg, nom, vehicule, h);
+		a->fg = insertionAVL(a->fg, nom, v, h);
 		*h = -*h
 	}else if(strcmp(nom, a->nom) > 0){
-		a->fd = insertion->AVL(a->fd, nom, vehicule, h);
+		a->fd = insertion->AVL(a->fd, nom, v, h);
 	}else{
-		if (vehicule != NULL) {
+		if (v != NULL) {
             v->suiv = a->v;
             a->v = v;
         }
