@@ -204,21 +204,21 @@ pArbre RecupererDonnees(FILE *f){
 }
 
 // nom = annee + id
-pArbre rechercherAVL(pArbre a, char *nom) {
-    if (a == NULL) {
+pArbre rechercherAVL(pArbre a, char *nom){
+    if (a == NULL){
         return NULL;
     }
-    if (strcmp(nom, a->nom) < 0) {
+    if (strcmp(nom, a->nom) < 0){
         return rechercherAVL(a->fg, nom);
-    } else if (strcmp(cle, a->nom) > 0) {
+    }else if (strcmp(cle, a->nom) > 0){ 
         return rechercherAVL(a->fd, nom);
-    } else {
+    }else{
         return a;
     }
 }
 
-void afficherAccident(pArbre a) {
-    if (noeud == NULL) {
+void afficherAccident(pArbre a){
+    if (noeud == NULL){
         printf("Aucun accident trouve.\n");
         return;
     }
@@ -226,14 +226,14 @@ void afficherAccident(pArbre a) {
     printf("Accident : %s\n", a->nom);
     Vehicule *v = a->v;
 
-    while (v != NULL) {
+    while (v != NULL){
         printf("- Vehicule ID : %d | Trajet : %d\n", v->id, v->trajet);
 
         Victime *victime = v->n;
-        if (victime == NULL) {
+        if (victime == NULL){
             printf("Aucune victime associee.\n");
         }
-        while (victime != NULL) {
+        while (victime != NULL){
             printf("Victime :\n\nAge : %d | Genre : %d | Gravite : %d\n",
                    victime->age, victime->genre, victime->gravite);
             victime = victime->suiv;
