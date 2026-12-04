@@ -131,17 +131,12 @@ Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite){
 }
 
 //creation d'une liste chainée de véhicules dans un noeud
-Vehicule *ajoutVehicule(Vehicule *vehicule,Victime *victime, int vehicule_id, int trajet, Victime* v){
+Vehicule *ajoutVehicule(Vehicule *vehicule, int vehicule_id, int trajet, Victime *v) {
     Vehicule *n = creationVehicule(v, vehicule_id, trajet);
-    if(n == NULL) exit(EXIT_FAILURE);
-    n->suiv=vehicule;
-	while(vehicule->n->suiv != NULL){
-		if(vehicule->n == victime){
-			return n;
-		}
-		vehicule->n = vehicule->n->suiv
-	}
-	vehicule->n->suiv = victime;
+    if (n == NULL) {
+        exit(EXIT_FAILURE);
+    }
+    n->suiv = vehicule;
     return n;
 }
 
@@ -156,7 +151,7 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	//un nombre positif si elle est plus grande 
 	else if(strcmp(nom, a->nom) < 0){
 		a->fg = insertionAVL(a->fg, nom, v, h);
-		*h = -*h
+		*h = -*h;
 	}else if(strcmp(nom, a->nom) > 0){
 		a->fd = insertion->AVL(a->fd, nom, v, h);
 	}else{
