@@ -5,6 +5,7 @@ int age(int annee_accident, int annee_naissance){
     return annee_accident-annee_naissance;
 }
 
+//fonction qui creer une liste chainee de victime
 Victime * creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
     Victime *n=malloc(sizeof(Victime));
     if(n==NULL){
@@ -18,6 +19,7 @@ Victime * creationVictime(int type, int genre, int annee_accident, int annee_nai
     return n;
 }
 
+//fonction qui creer une liste chainee de vehicule
 Vehicule *creationVehicule(Victime* v, int id, int trajet){
     Vehicule * nouveau=malloc(sizeof(Vehicule));
     if(nouveau==NULL){
@@ -30,6 +32,7 @@ Vehicule *creationVehicule(Victime* v, int id, int trajet){
     return n;
 }
 
+//fonction qui creer un noeud de l'avl
 pArbre creationAVL(Vehicule *v, char nom[TAILLE]){
     pArbre n=malloc(sizeof(Arbre));
     if(n==NULL){
@@ -43,13 +46,23 @@ pArbre creationAVL(Vehicule *v, char nom[TAILLE]){
     return n;
 }
 
-int max(int a,int b){
+int min1(int a, int b){
+	return a<b ? a : b;
+}
+
+int max1(int a,int b){
     return a>b ? a:b;
 }
 
-int min(int a, int b, int c){
+int min2(int a, int b, int c){
     if(a<=b && a<=c) return a;
     if(b<=a && b<=c) return b;
+    return c;
+}
+
+int max2(int a,int b,int c){
+	if(a>=b && a>=c) return a;
+    if(b>=a && b>=c) return b;
     return c;
 }
 
@@ -62,8 +75,8 @@ pArbre rotationD(pArbre a){
     pivot->fd=a;
     eqA = a->eq;
     eqP = pivot->eq;
-    a->eq = eqP-max(eqP,0)+1;
-    pivot->eq = min(eqA+2,eqP+eqA+2,eqP+1);
+    a->eq = eqP-min(eqP,0)+1;
+    pivot->eq = max(eqA+2,eqP+eqA+2,eqP+1);
     a=pivot;
     eqA=a->eq;
     return a;
@@ -174,6 +187,22 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	return a;
 }
 
+pArbre RecupererDonnees(FILE *f){
+	if(f == NULL) exit(EXIT_FAILURE);
+	pArbre a = NULL;
+	char ligne[TAILLE];
+	if(fgets(ligne,sizeof(ligne),f )== NULL){
+		return a;
+	}
+	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
+			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
+	char nom[TAILLE] = anneeId(int annee, int idCollision);
+	Victime *victime = creationVictime(typeUsager,genre,annee,naissance,gravite);
+	
+	
+}
+
 // nom = annee + id
 pArbre rechercherAVL(pArbre a, char *nom) {
     if (a == NULL) {
@@ -212,12 +241,3 @@ void afficherAccident(pArbre a) {
         v = v->suiv;
     }
 }
-
-
-
-
-
-
-
-
-
