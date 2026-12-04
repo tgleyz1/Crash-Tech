@@ -262,7 +262,7 @@ int compternbtotpers( Age* a) {       // compte le nombre total de personnes imp
 
 
 int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // retourne la donnée que l'utilsateur a choisi pour un certain age
-     
+     Age* cour = liste;
     while (cour != NULL) {
         if (cour->age == age_choisi && cour->age != 1000) {
             if (genre == 1 && profil == 1) return cour->nbhommesconducteurs;
