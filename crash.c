@@ -75,8 +75,8 @@ pArbre rotationD(pArbre a){
     pivot->fd=a;
     eqA = a->eq;
     eqP = pivot->eq;
-    a->eq = eqP-min(eqP,0)+1;
-    pivot->eq = max(eqA+2,eqP+eqA+2,eqP+1);
+    a->eq = eqP-min1(eqP,0)+1;
+    pivot->eq = max2(eqA+2,eqP+eqA+2,eqP+1);
     a=pivot;
     eqA=a->eq;
     return a;
@@ -91,8 +91,8 @@ pArbre rotationG(pArbre a){
     pivot->fg=a;
     eqA = a->eq;
     eqP = pivot->eq;
-    a->eq = eqP-max(eqP,0)-1;
-    pivot->eq = min(eqA-2,eqP+eqA-2,eqP-1);
+    a->eq = eqP-max1(eqP,0)-1;
+    pivot->eq = min2(eqA-2,eqP+eqA-2,eqP-1);
     a=pivot;
     eqA=a->eq;
     return a;
