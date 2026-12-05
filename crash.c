@@ -219,8 +219,19 @@ pArbre RecupererDonnees(FILE *f){
 			a->v = creationVehicule()
 			a = insertionAVL(a, nom,v, &h);
 		}else{
-			a->v = ajoutVehicule(a->v, int idVehicule,trajet, victime);
+			Vehicule *courant = noeud->v;
+			while(courant != NULL){
+				if(courant->id == idVehicule){
+					courant->n = ajoutVictime(noeud->v->n,typeUsager,genre,annee,naissance,gravite);
+					break;
+				}
+				courant = courant->suiv;
+			}
+			
+				a->v = ajoutVehicule(a->v,idVehicule,trajet, victime);
 		}
+	}
+	return a;
 }
 
 void afficherAccident(pArbre a){
