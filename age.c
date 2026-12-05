@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-typedef struct age {        // structure age comprenant            les stats des gens de cet age
-
+typedef struct age {        // structure age comprenant les stats des gens de cet age
 	int age;
 	int nbfemmes;				
 	int nbhommes;
@@ -15,8 +14,7 @@ typedef struct age {        // structure age comprenant            les stats des
 	int nbfemmespassageres;
 	int nbhommesconducteurs;
 	int nbfemmesconductrices;
-struct age* suivant;
-
+	struct age* suivant;
 }Age;
 
 Age* remplirfichier( FILE* f ){
