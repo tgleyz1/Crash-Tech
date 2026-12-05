@@ -23,14 +23,14 @@ int** creationTableau(FILE* f) {
     	if (tab[i] == NULL){
         	exit(EXIT_FAILURE);
         	
-     }
+        }
 		tab[i][0] = 2004 + i;
 		for(int j = 1; j < COL; j++){
         	tab[i][j] = 0;
 			//On met toutes les cases à 0 pour tout initialiser
     	}
 
-}
+    }
 
 	//Remise au début du fichier si un en-tête a déjà été lu
     rewind(f);
@@ -43,20 +43,20 @@ int** creationTableau(FILE* f) {
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
     	int i = annee - 2004;
-	if(i >= 0 && i < LIGNE){
-        //Nombre d'accidents
-		if(max(idCollision,tab[i][1]) == idCollision){
-			tab[i][1] = idCollision;
-		}
-		//remplissage des cases du tableau
-    	if (gravite == 2) tab[i][2]++;      //tue
-        else if (gravite == 3) tab[i][3]++; //grave 
-        else if (gravite == 4) tab[i][4]++; //leger             
-	else if (gravite == 1) tab[i][5]++; //indemne 
-	 }
+        if(i >= 0 && i < LIGNE){
+            //Nombre d'accidents
+            if(max(idCollision,tab[i][1]) == idCollision){
+                tab[i][1] = idCollision;
+            }
+            //remplissage des cases du tableau
+            if (gravite == 2) tab[i][2]++;      //tue
+            else if (gravite == 3) tab[i][3]++; //grave 
+            else if (gravite == 4) tab[i][4]++; //leger             
+            else if (gravite == 1) tab[i][5]++; //indemne 
+	    }
 	}
     return tab;
-    }
+}
 
 void consultationStatistique(int **tab){
 	if(tab == NULL){
@@ -82,7 +82,7 @@ void consultationStatistique(int **tab){
 		//affichage de la ligne demandée
         printf("Année %d -> Nombre d'Accident total: %d, tués: %d, graves: %d, légers: %d, indemnes: %d\n",
                tab[i][0], tab[i][1], tab[i][2], tab[i][3], tab[i][4], tab[i][5]);
-                 }
+    }
 	//verifier si cela libère bien la mémoire du tableau à la fin
 	for(int i = 0; i<LIGNE; i++){
 		free(tab[i]);
