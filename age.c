@@ -727,7 +727,14 @@ void PYRAMIDEAGE(Age* page) {
 }
 
 
-
+void liberer_liste(Age* page) {
+    Age* cour = page;
+    while (cour != NULL) {
+        Age* suivant = cour->suivant;
+        free(cour);
+        cour = suivant;
+    }
+}
 
 int main(){
 
@@ -758,7 +765,7 @@ vider_buffer();
 	}else {
 		PYRAMIDEAGE(page);
 	}
-	
+	liberer_liste(page);
 	return 0;
 }
 
