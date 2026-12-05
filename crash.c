@@ -187,22 +187,6 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	return a;
 }
 
-pArbre RecupererDonnees(FILE *f){
-	if(f == NULL) exit(EXIT_FAILURE);
-	pArbre a = NULL;
-	char ligne[TAILLE];
-	if(fgets(ligne,sizeof(ligne),f )== NULL){
-		return a;
-	}
-	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
-	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
-			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
-	char nom[TAILLE] = anneeId(int annee, int idCollision);
-	Victime *victime = creationVictime(typeUsager,genre,annee,naissance,gravite);
-	
-	
-}
-
 // nom = annee + id
 pArbre rechercherAVL(pArbre a, char *nom){
     if (a == NULL){
@@ -215,6 +199,28 @@ pArbre rechercherAVL(pArbre a, char *nom){
     }else{
         return a;
     }
+}
+
+pArbre RecupererDonnees(FILE *f){
+	if(f == NULL) exit(EXIT_FAILURE);
+	pArbre a = NULL;
+	char ligne[TAILLE];
+	if(fgets(ligne,sizeof(ligne),f )== NULL){
+		return a;
+	}
+	int h = 0;
+	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
+	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
+			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
+		char nom[TAILLE] = anneeId(annee,idCollision);
+		Victime *victime = creationVictime(typeUsager,genre,annee,naissance,gravite);
+		pArbre noeud = RechercherAVL(a,nom);
+		if(noeud == NULL){
+			a->v = creationVehicule()
+			a = insertionAVL(a, nom,v, &h);
+		}else{
+			a->v = ajoutVehicule(a->v, int idVehicule,trajet, victime);
+		}
 }
 
 void afficherAccident(pArbre a){
