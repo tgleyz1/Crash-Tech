@@ -727,7 +727,7 @@ Age* page = malloc(sizeof(Age));
 	do {
 
 	printf(" Voulez vous l'information sur les victimes en fonction d'une certaine tranche d'age ? tapez 1 si oui, 2 si vous préférez juste une vue global \n");
-	testF = scanf("%d", &profil);
+	testF = scanf("%d", &bonus);
 	if ( testF != 1 || bonus < 1 || bonus > 2 ){ 
 		printf("erreur, veuillez taper 1 ou 2 seulement \n");
 }
