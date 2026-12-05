@@ -731,7 +731,7 @@ void PYRAMIDEAGE(Age* page) {
 
 int main(){
 
-Age* page = malloc(sizeof(Age));
+Age* page = NULL;
 
 	FILE *fichier= fopen("cy_crash_tech_big_shuffled(1).csv", "r");
 	if(fichier==NULL){
