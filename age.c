@@ -1,5 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
+typedef struct age {        // structure age comprenant            les stats des gens de cet age
+
+	int age;
+	int nbfemmes;				
+	int nbhommes;
+	int nbpassagers;
+	int nbconducteurs;
+	int nbpietons;
+	int tot;
+	int nbhommespietons;
+	int nbfemmespietonnes;
+	int nbhommespassagers;
+	int nbfemmespassageres;
+	int nbhommesconducteurs;
+	int nbfemmesconductrices;
+struct age* suivant;
+
+}Age;
 
 Age* remplirfichier( FILE* f ){
 	Age* page = malloc(sizeof(Age)); // initialise le premier chainon age 
