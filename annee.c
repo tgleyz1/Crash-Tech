@@ -1,8 +1,6 @@
 #include"annee.h"
 
-
 //20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
-//year,collision_id,location, user_type,severity, gender, birth_year, purpose;
 //annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
 
 //fonction max pour trouver l'ID max de collision 
