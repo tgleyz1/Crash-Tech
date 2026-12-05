@@ -721,6 +721,7 @@ Age* page = malloc(sizeof(Age));
 		exit(1);
 	}
 	page = remplirfichier( fichier );
+	fclose(fichier);
 	test(page);
 	int testF;
 	int bonus;
