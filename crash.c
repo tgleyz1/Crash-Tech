@@ -29,7 +29,7 @@ Vehicule *creationVehicule(Victime* v, int id, int trajet){
     nouveau->id=id;
     nouveau->trajet=trajet;
     nouveau->suiv=NULL;
-    return n;
+    return nouveau;
 }
 
 //fonction qui creer un noeud de l'avl
@@ -105,7 +105,7 @@ pArbre doubleRotationD(pArbre a){
 }
 
 pArbre doubleRotationG(pArbre a){
-    a->fg=rotationD(a->fd);
+    a->fd=rotationD(a->fd);
     a=rotationG(a);
     return a;
 }
@@ -122,13 +122,45 @@ pArbre equilibrage(pArbre a){
         }
         return rotationD(a);
     }
+	return a;
+}
+
+//On free la liste chainée pour libérer de la mémoire
+void libererVictimes(Victime *victime) {
+    while (victime != NULL) {
+        Victime *suiv = vic->suiv;
+        free(victime);
+        victime = suiv;
+    }
+}
+
+//On free la liste chainée pour libérer de la mémoire
+void libererVehicules(Vehicule *v) {
+    while (v != NULL) {
+        Vehicule *suiv = v->suiv;
+        libererVictimes(v->n);
+        free(v);
+        v = suiv;
+    }
+}
+
+//On free l'AVL pour libérer de la mémoire
+//fonction recurisve pour appelé les listes chainées imbriquées dans l'AVL
+void libererAVL(pArbre a) {
+    if (a == NULL) {
+        return;
+    }
+    libererAVL(a->fg);
+    libererAVL(a->fd);
+    libererVehicules(a->v);
+    free(a);
 }
 
 //creation d'une chaine de caractère qui combine annee et id afin de
 //les stocker dans les noeuds et de pouvoir les afficher ensemble par 
 //la suite 
 char * anneeId(int annee, int id){
-    char anneeid[TAILLE];
+    char *anneeid = malloc(TAILLE);
     snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
     //La fonction snprintf sert à fabriquer une chaîne de caractères à partir de variables, 
     //sans risquer de faire planter le programme en dépassant la mémoire réservée.
@@ -136,8 +168,8 @@ char * anneeId(int annee, int id){
 }
 
 //creation d'une liste chainée de victimes
-Victime *ajoutVictime(Victime *v, int type, int genre, int age, int gravite){
-    Victime *n = creationVictime(type,genre,age,gravite);
+Victime *ajoutVictime(Victime *v, int type, int genre, int annee_accident, int annee_naissance, int gravite){
+    Victime *n = creationVictime(type,genre,annee_accident, annee_naissance,gravite);
     if(n == NULL) exit(EXIT_FAILURE);
     n->suiv=v;
     return n;
@@ -166,7 +198,7 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 		a->fg = insertionAVL(a->fg, nom, v, h);
 		*h = -*h;
 	}else if(strcmp(nom, a->nom) > 0){
-		a->fd = insertion->AVL(a->fd, nom, v, h);
+		a->fd = insertionAVL(a->fd, nom, v, h);
 	}else{
 		if (v != NULL) {
             v->suiv = a->v;
@@ -177,7 +209,7 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	}
 	if(*h != 0){
 		a->eq = a->eq + *h;
-		a = equilibrageAVL(a);
+		a = equilibrage(a);
 		if(a->eq == 0){
 			*h = 0;
 		}else{
@@ -187,14 +219,15 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 	return a;
 }
 
-// nom = annee + id
+//Recherche des noeuds pour faciliter la recuperation des donnees
+//nom = annee + id
 pArbre rechercherAVL(pArbre a, char *nom){
     if (a == NULL){
         return NULL;
     }
     if (strcmp(nom, a->nom) < 0){
         return rechercherAVL(a->fg, nom);
-    }else if (strcmp(cle, a->nom) > 0){ 
+    }else if (strcmp(nom, a->nom) > 0){ 
         return rechercherAVL(a->fd, nom);
     }else{
         return a;
@@ -212,30 +245,34 @@ pArbre RecupererDonnees(FILE *f){
 	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
-		char nom[TAILLE] = anneeId(annee,idCollision);
+		char *nom = anneeId(annee,idCollision);
 		Victime *victime = creationVictime(typeUsager,genre,annee,naissance,gravite);
-		pArbre noeud = RechercherAVL(a,nom);
+		pArbre noeud = rechercherAVL(a,nom);
 		if(noeud == NULL){
-			a->v = creationVehicule()
-			a = insertionAVL(a, nom,v, &h);
+			Vehicule* vNouveau = creationVehicule(victime, idVehicule, trajet);
+			a = insertionAVL(a, nom,vNouveau, &h);
 		}else{
 			Vehicule *courant = noeud->v;
+			int trouve = 0;
 			while(courant != NULL){
 				if(courant->id == idVehicule){
-					courant->n = ajoutVictime(noeud->v->n,typeUsager,genre,annee,naissance,gravite);
+					victime->suiv = courant->n;
+					courant->n = victime;
+					trouve = 1;
 					break;
 				}
 				courant = courant->suiv;
 			}
-			
-				a->v = ajoutVehicule(a->v,idVehicule,trajet, victime);
+			if(!trouve){
+				noeud->v = ajoutVehicule(noeud->v,idVehicule,trajet, victime);
+			}
 		}
+		free(nom);
 	}
 	return a;
 }
-
 void afficherAccident(pArbre a){
-    if (noeud == NULL){
+    if (a == NULL){
         printf("Aucun accident trouve.\n");
         return;
     }
@@ -257,4 +294,15 @@ void afficherAccident(pArbre a){
         }
         v = v->suiv;
     }
+	libererAVL(a);
+}
+
+void Demander(){
+	int annee;
+	do{
+		
+	printf("Saississez l'annee où s'est passez l'accident.\n");
+	scanf("%d",&annee);
+	
+
 }
