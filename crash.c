@@ -126,8 +126,8 @@ pArbre equilibrage(pArbre a){
 }
 
 //On free la liste chainée pour libérer de la mémoire
-void libererVictimes(Victime *victime) {
-    while (victime != NULL) {
+void libererVictimes(Victime *victime){
+    while (victime != NULL){
         Victime *suiv = vic->suiv;
         free(victime);
         victime = suiv;
@@ -135,8 +135,8 @@ void libererVictimes(Victime *victime) {
 }
 
 //On free la liste chainée pour libérer de la mémoire
-void libererVehicules(Vehicule *v) {
-    while (v != NULL) {
+void libererVehicules(Vehicule *v){
+    while (v != NULL){
         Vehicule *suiv = v->suiv;
         libererVictimes(v->n);
         free(v);
@@ -146,8 +146,8 @@ void libererVehicules(Vehicule *v) {
 
 //On free l'AVL pour libérer de la mémoire
 //fonction recurisve pour appelé les listes chainées imbriquées dans l'AVL
-void libererAVL(pArbre a) {
-    if (a == NULL) {
+void libererAVL(pArbre a){
+    if (a == NULL){
         return;
     }
     libererAVL(a->fg);
@@ -297,12 +297,30 @@ void afficherAccident(pArbre a){
 	libererAVL(a);
 }
 
-void Demander(){
+void DemanderUtilisateur(){
 	int annee;
 	do{
-		
-	printf("Saississez l'annee où s'est passez l'accident.\n");
-	scanf("%d",&annee);
-	
-
+		printf("L'accident a eu lieu en quelle annee ? (Attention, l'annee doit être comprise entre 2004 et 2025)\n");
+			if (scanf("%d", &annee) != 1){
+            	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
+            	annee = -1;
+            }
+		if(annee < 2004 || annee > 2025){
+			printf("Veuillez saisir une annee comprise entre 2004 et 2025\n");
+		}
+	}while(annee < 2004 || annee > 2025);
+	int id;
+	do{
+		printf("Veuillez saisir l'ID de l'accident\n");
+		if (scanf("%d", &id) != 1){
+            	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
+            	annee = -1;
+            }
+		if(id<0){
+			printf("Veuillez saisir un ID valide s'il vous plait\n");
+		}
+	}while(id<0);
+	char* nom = anneeId(int annee, int id);
+	pArbre a = Rechercher(a,nom);
+	afficherAccident(a);
 }
