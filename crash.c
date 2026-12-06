@@ -1,5 +1,4 @@
 #include"crash.h"
-
 //fonction qui calcul l'age qu'avait l'individu lors de l'accident 
 int age(int annee_accident, int annee_naissance){
     return annee_accident-annee_naissance;
@@ -110,19 +109,21 @@ pArbre doubleRotationG(pArbre a){
     return a;
 }
 
+//fonction equilibrageAVL vu encours avec une securisation en plus
 pArbre equilibrage(pArbre a){
-    if(a->eq ==2){
-        if(a->fd->eq == -1){
-            return doubleRotationG(a);
-        }
-        return rotationG(a);
-    }else if(a->eq == -2){
-        if(a->fg->eq == 1){
-            return doubleRotationD(a);
+	if(a == NULL) return NULL;
+	if(a->eq == 2 && a->fd != NULL){
+        	if(a->fd->eq == -1 && a->fd->fg != NULL){
+            		return doubleRotationG(a);
+        	}
+		return rotationG(a);
+	}else if(a->eq == -2 && a->fg != NULL){
+        	if(a->fg->eq == 1 && a->fg->fd != NULL){
+			return doubleRotationD(a);
         }
         return rotationD(a);
     }
-	return a;
+    return a;
 }
 
 //On free la liste chainée pour libérer de la mémoire
@@ -161,7 +162,8 @@ void libererAVL(pArbre a){
 //la suite 
 char * anneeId(int annee, int id){
     char *anneeid = malloc(TAILLE);
-    snprintf(anneeid,sizeof(anneeid),"%d_%d",annee,id);
+    if(anneeid == NULL) exit(EXIT_FAILURE);
+    snprintf(anneeid,TAILLE,"%d_%d",annee,id);
     //La fonction snprintf sert à fabriquer une chaîne de caractères à partir de variables, 
     //sans risquer de faire planter le programme en dépassant la mémoire réservée.
     return anneeid;
@@ -281,30 +283,53 @@ void afficherAccident(pArbre a){
     Vehicule *v = a->v;
 
     while(v != NULL){
-    	printf("- Vehicule ID : %d | Trajet : %d\n", v->id, v->trajet);
+    	char trajet[N];
+    	if(v->trajet == -1 || v->trajet == 0){
+    		snprintf(trajet,N,"non renseigne");
+    	}else if(v->trajet == 1){
+    		snprintf(trajet,N,"Domicile - travail");
+    	}else if(v->trajet == 2){
+    		snprintf(trajet,N,"Domicile - ecole");
+    	}else if(v->trajet == 3){
+    		snprintf(trajet,N,"Courses");
+    	}else if(v->trajet == 4){
+    		snprintf(trajet,N,"Deplacement professionel");
+    	}else if(v->trajet == 5){
+    		snprintf(trajet,N,"Loisirs");
+    	}else{
+    		snprintf(trajet,N,"autres");
+    	}
+    	printf("\n- Vehicule ID : %d | Trajet : %s\n", v->id, trajet);
 
         Victime *victime = v->n;
         if (victime == NULL){
         	printf("Aucune victime associee.\n");
         }
         while(victime != NULL){
-        	char gravite[TAILLE];
-        	if(victime->gravite = 1){
-        		snprintf(gravite, TAILLE, "Indemne");	        	
-        	}else if(victime->gravite = 2){
-        		snprintf(gravite, TAILLE, "tue");	
-        	}else if(victime->gravite = 3){
-        		snprintf(gravite, TAILLE, "blesser grave");
+        	char gravite[N];
+        	if(victime->gravite == 1){
+        		snprintf(gravite, N, "Indemne");	        	
+        	}else if(victime->gravite == 2){
+        		snprintf(gravite, N, "tue");	
+        	}else if(victime->gravite == 3){
+        		snprintf(gravite, N, "blesser grave");
         	}else{
-        		snprintf(gravite, TAILLE, "blessser leger");
+        		snprintf(gravite, N, "blesser leger");
         	}
-       		printf("Victime :\nAge : %dans | Genre : %d | Gravite : %s\n\n",
-                victime->age, victime->genre, gravite);
+        	char type[N];
+        	if(victime->type == 1){
+        		snprintf(type, N, "Conducteur");
+        	}else if(victime->type == 2){
+        		snprintf(type, N, "Passager");
+        	}else{
+        		snprintf(type, N, "Pieton");
+        	}
+       		printf("Victime :\nType : %s | Age : %dans | Genre : %d | Gravite : %s\n\n",
+                type, victime->age, victime->genre, gravite);
         	victime = victime->suiv;
         }
         v = v->suiv;
     }
-	libererAVL(a);
 }
 
 void DemanderUtilisateur(pArbre a){
@@ -324,7 +349,7 @@ void DemanderUtilisateur(pArbre a){
 		printf("Veuillez saisir l'ID de l'accident\n");
 		if (scanf("%d", &id) != 1){
             	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
-            	annee = -1;
+            	id = -1;
             }
 		if(id<0){
 			printf("Veuillez saisir un ID valide s'il vous plait\n");
@@ -340,6 +365,7 @@ int main(){
 	FILE* f = fopen("cy_crash_tech_big_shuffled.csv","r");
 	pArbre a = RecupererDonnees(f);
 	DemanderUtilisateur(a);
+	fclose(f);
 	libererAVL(a);
 	return 0;
 }
