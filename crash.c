@@ -1,4 +1,4 @@
-#include "crash.h"
+#include"crash.h"
 
 //fonction qui calcul l'age qu'avait l'individu lors de l'accident 
 int age(int annee_accident, int annee_naissance){
@@ -126,17 +126,17 @@ pArbre equilibrage(pArbre a){
 }
 
 //On free la liste chainée pour libérer de la mémoire
-void libererVictimes(Victime *victime){
-    while (victime != NULL){
-        Victime *suiv = vic->suiv;
+void libererVictimes(Victime *victime) {
+    while (victime != NULL) {
+        Victime *suiv = victime->suiv;
         free(victime);
         victime = suiv;
     }
 }
 
 //On free la liste chainée pour libérer de la mémoire
-void libererVehicules(Vehicule *v){
-    while (v != NULL){
+void libererVehicules(Vehicule *v) {
+    while (v != NULL) {
         Vehicule *suiv = v->suiv;
         libererVictimes(v->n);
         free(v);
@@ -280,24 +280,34 @@ void afficherAccident(pArbre a){
     printf("Accident : %s\n", a->nom);
     Vehicule *v = a->v;
 
-    while (v != NULL){
-        printf("- Vehicule ID : %d | Trajet : %d\n", v->id, v->trajet);
+    while(v != NULL){
+    	printf("- Vehicule ID : %d | Trajet : %d\n", v->id, v->trajet);
 
         Victime *victime = v->n;
         if (victime == NULL){
-            printf("Aucune victime associee.\n");
+        	printf("Aucune victime associee.\n");
         }
-        while (victime != NULL){
-            printf("Victime :\n\nAge : %d | Genre : %d | Gravite : %d\n",
-                   victime->age, victime->genre, victime->gravite);
-            victime = victime->suiv;
+        while(victime != NULL){
+        	char gravite[TAILLE];
+        	if(victime->gravite = 1){
+        		snprintf(gravite, TAILLE, "Indemne");	        	
+        	}else if(victime->gravite = 2){
+        		snprintf(gravite, TAILLE, "tue");	
+        	}else if(victime->gravite = 3){
+        		snprintf(gravite, TAILLE, "blesser grave");
+        	}else{
+        		snprintf(gravite, TAILLE, "blessser leger");
+        	}
+       		printf("Victime :\nAge : %dans | Genre : %d | Gravite : %s\n\n",
+                victime->age, victime->genre, gravite);
+        	victime = victime->suiv;
         }
         v = v->suiv;
     }
 	libererAVL(a);
 }
 
-void DemanderUtilisateur(){
+void DemanderUtilisateur(pArbre a){
 	int annee;
 	do{
 		printf("L'accident a eu lieu en quelle annee ? (Attention, l'annee doit être comprise entre 2004 et 2025)\n");
@@ -320,7 +330,21 @@ void DemanderUtilisateur(){
 			printf("Veuillez saisir un ID valide s'il vous plait\n");
 		}
 	}while(id<0);
-	char* nom = anneeId(int annee, int id);
-	pArbre a = Rechercher(a,nom);
-	afficherAccident(a);
+	char* nom = anneeId(annee,id);
+	pArbre a1 = rechercherAVL(a,nom);
+	afficherAccident(a1);
 }
+
+
+int main(){
+	FILE* f = fopen("cy_crash_tech_big_shuffled.csv","r");
+	pArbre a = RecupererDonnees(f);
+	DemanderUtilisateur(a);
+	libererAVL(a);
+	return 0;
+}
+
+
+
+
+
