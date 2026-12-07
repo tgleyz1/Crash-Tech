@@ -371,7 +371,7 @@ void afficherAccident(pArbre a){
 }
 
 //Fonction qui permet de demander à l'utilisateur quelle annee et quelle accident
-//veut-il pouvoir consultet
+//veut-il pouvoir consulter
 void DemanderUtilisateur(pArbre a){
 	int annee;
 	//On commence par demander l'annee et on verifie que les valeurs sont correctes
