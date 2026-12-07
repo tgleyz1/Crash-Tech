@@ -29,9 +29,8 @@ int** creationTableau(FILE* f) {
         	tab[i][j] = 0;
 			//On met toutes les cases à 0 pour tout initialiser
     	}
-
     }
-
+	
 	//Remise au début du fichier si un en-tête a déjà été lu
     rewind(f);
     //On lit la première ligne car c'est du texte écrit qui explique juste les colonnes
