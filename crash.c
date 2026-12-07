@@ -1,4 +1,5 @@
 #include"crash.h"
+
 //fonction qui calcul l'age qu'avait l'individu lors de l'accident 
 int age(int annee_accident, int annee_naissance){
     return annee_accident-annee_naissance;
@@ -12,6 +13,7 @@ Victime * creationVictime(int type, int genre, int annee_accident, int annee_nai
     }
     n->type=type;
     n->genre=genre;
+	//On stocke directement dans n->age l'age qu'avait l'individu le jour de l'accident
     n->age=age(annee_accident,annee_naissance);
     n->gravite=gravite;
     n->suiv=NULL;
@@ -44,6 +46,9 @@ pArbre creationAVL(Vehicule *v, char nom[TAILLE]){
     n->eq=0;
     return n;
 }
+
+//fonctions min et max qui sont necessaires dans les fonctions rotations gauche
+//et droite pour calculuer l'equilibre d'un noeud
 
 int min1(int a, int b){
 	return a<b ? a : b;
@@ -109,7 +114,8 @@ pArbre doubleRotationG(pArbre a){
     return a;
 }
 
-//fonction equilibrageAVL vu encours avec une securisation en plus
+//fonction equilibrageAVL vu en cours avec une securisation en plus
+//Permettant au programme de ne pas se cracher
 pArbre equilibrage(pArbre a){
 	if(a == NULL) return NULL;
 	if(a->eq == 2 && a->fd != NULL){
@@ -126,7 +132,7 @@ pArbre equilibrage(pArbre a){
     return a;
 }
 
-//On free la liste chainée pour libérer de la mémoire
+//On free la liste chainée Victime pour libérer de la mémoire
 void libererVictimes(Victime *victime) {
     while (victime != NULL) {
         Victime *suiv = victime->suiv;
@@ -135,7 +141,9 @@ void libererVictimes(Victime *victime) {
     }
 }
 
-//On free la liste chainée pour libérer de la mémoire
+//On free la liste chainée Vehicule pour libérer de la mémoire
+//fonction recursive qui appelle libererVictime pour liberer chaque victime
+//de chaque voiture
 void libererVehicules(Vehicule *v) {
     while (v != NULL) {
         Vehicule *suiv = v->suiv;
@@ -169,7 +177,7 @@ char * anneeId(int annee, int id){
     return anneeid;
 }
 
-//creation d'une liste chainée de victimes
+//Permet l'ajout d'une victime dans uene liste chainee existante ou pas
 Victime *ajoutVictime(Victime *v, int type, int genre, int annee_accident, int annee_naissance, int gravite){
     Victime *n = creationVictime(type,genre,annee_accident, annee_naissance,gravite);
     if(n == NULL) exit(EXIT_FAILURE);
@@ -193,7 +201,7 @@ pArbre insertionAVL(pArbre a, char nom[TAILLE], Vehicule *v, int *h){
 		*h = 1;
 		return creationAVL(v, nom);
 	}
-	//strcmp compare deux chaînes de caractères renvoie 0 si elles sont égales,
+	//strcmp compare deux chaînes de caractères : elle renvoie 0 si elles sont égales,
 	//un nombre négatif si la première est plus petite, 
 	//un nombre positif si elle est plus grande 
 	else if(strcmp(nom, a->nom) < 0){
@@ -236,27 +244,44 @@ pArbre rechercherAVL(pArbre a, char *nom){
     }
 }
 
+//Grande fonction qui permet de recuperer les donnees d'un fichier
 pArbre RecupererDonnees(FILE *f){
 	if(f == NULL) exit(EXIT_FAILURE);
 	pArbre a = NULL;
+	//on recupere la première ligne qui ne nous est pas utile
 	char ligne[TAILLE];
+	//S'il n'y a pas de première ligne : problème dans le fichier
 	if(fgets(ligne,sizeof(ligne),f )== NULL){
+		printf("Erreur de fichier\n");
 		return a;
 	}
 	int h = 0;
+
+	//initialisation des variables qui font reference à chaque colonne du tableau
 	int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
+		//On recupere l'annee et l'idCollision pour faire la chaine de caractère qui sera 
+		//presente dans un des noeuds de l'avl
 		char *nom = anneeId(annee,idCollision);
+		//On creer directement l'identite de la victime
 		Victime *victime = creationVictime(typeUsager,genre,annee,naissance,gravite);
+		//On verifie d'abord si le noeud existe deja dans l'arbre à l'aide de son nom
 		pArbre noeud = rechercherAVL(a,nom);
+		//S'il existe pas,on creer une nouvelle voiture (car du coup la voiture n'est pas
+		//non plus dedans et les victimes non plus) et un nouveau noeud à inserer dans l'avl
 		if(noeud == NULL){
 			Vehicule* vNouveau = creationVehicule(victime, idVehicule, trajet);
 			a = insertionAVL(a, nom,vNouveau, &h);
+		
+		//Sinon on regarde dans le noeud déjà existant si la voiture existe
 		}else{
 			Vehicule *courant = noeud->v;
+			//Cette variable nous permet de savoir si la voiture a été trouvé ou pas
 			int trouve = 0;
 			while(courant != NULL){
+				//Si la voiture existe déjà on ajoute la victime à la voiture puis on retourne
+				//dans la grande boucle (avec le scanf, car tout à été inserer)
 				if(courant->id == idVehicule){
 					victime->suiv = courant->n;
 					courant->n = victime;
@@ -265,24 +290,31 @@ pArbre RecupererDonnees(FILE *f){
 				}
 				courant = courant->suiv;
 			}
+			//Si la voiture n'existe pas, on creer la voiture et on l'ajoute au noeud de l'avl
 			if(!trouve){
 				noeud->v = ajoutVehicule(noeud->v,idVehicule,trajet, victime);
 			}
 		}
+		//On free pour liberer de la memoire car le nom a ete stocker ou bien était déjà stockée
 		free(nom);
 	}
 	return a;
 }
+
+//Fonction qui permet d'afficher l'accident auquel l'utilisateur veut voir les donnees 
 void afficherAccident(pArbre a){
     if (a == NULL){
         printf("Aucun accident trouve.\n");
         return;
     }
-
+	//affichage du nom de l'accident
     printf("Accident : %s\n", a->nom);
     Vehicule *v = a->v;
 
+	//On commence par parcourir le vehicule n*1 et ainsi de suite
     while(v != NULL){
+		//On converti v->trajet qui est un nombre, en une chaine de caractère
+		//pour que cela soit clair à l'affichage
     	char trajet[N];
     	if(v->trajet == -1 || v->trajet == 0){
     		snprintf(trajet,N,"non renseigne");
@@ -305,7 +337,11 @@ void afficherAccident(pArbre a){
         if (victime == NULL){
         	printf("Aucune victime associee.\n");
         }
+		//Après l'affichage du vehicule, on affiche chaque victime liées au vehicule 
+		//une par une
         while(victime != NULL){
+			//On converti victime->gravite qui est un nombre, en une chaine de caractère
+			//pour que cela soit clair à l'affichage
         	char gravite[N];
         	if(victime->gravite == 1){
         		snprintf(gravite, N, "Indemne");	        	
@@ -316,6 +352,8 @@ void afficherAccident(pArbre a){
         	}else{
         		snprintf(gravite, N, "blesser leger");
         	}
+			//On converti victime->type qui est un nombre, en une chaine de caractère
+			//pour que cela soit clair à l'affichage
         	char type[N];
         	if(victime->type == 1){
         		snprintf(type, N, "Conducteur");
@@ -332,8 +370,11 @@ void afficherAccident(pArbre a){
     }
 }
 
+//Fonction qui permet de demander à l'utilisateur quelle annee et quelle accident
+//veut-il pouvoir consultet
 void DemanderUtilisateur(pArbre a){
 	int annee;
+	//On commence par demander l'annee et on verifie que les valeurs sont correctes
 	do{
 		printf("L'accident a eu lieu en quelle annee ? (Attention, l'annee doit être comprise entre 2004 et 2025)\n");
 			if (scanf("%d", &annee) != 1){
@@ -344,7 +385,9 @@ void DemanderUtilisateur(pArbre a){
 			printf("Veuillez saisir une annee comprise entre 2004 et 2025\n");
 		}
 	}while(annee < 2004 || annee > 2025);
+	
 	int id;
+	//Puis on demande l'ID de l'accident ("Id_collision")
 	do{
 		printf("Veuillez saisir l'ID de l'accident\n");
 		if (scanf("%d", &id) != 1){
@@ -355,8 +398,17 @@ void DemanderUtilisateur(pArbre a){
 			printf("Veuillez saisir un ID valide s'il vous plait\n");
 		}
 	}while(id<0);
+	//On creer le nom avec les information de l'utilisateur pour pouvoir ensuite rechercher
 	char* nom = anneeId(annee,id);
 	pArbre a1 = rechercherAVL(a,nom);
+	//Au cas où l'accident demandé ne figure pas dans le registre, on met un message d'erreur
+	//puis on sort du programme
+	if(a1 == NULL){
+		printf("Erreur, l'accident n'existe pas\n");
+		printf("Veuillez recommencer");
+		exit(EXIT_FAILURE);
+	}
+	//Sinon on affiche l'accident
 	afficherAccident(a1);
 }
 
