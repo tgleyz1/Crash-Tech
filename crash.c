@@ -412,6 +412,8 @@ void DemanderUtilisateur(pArbre a){
 	afficherAccident(a1);
 }
 
+//Parcours infixe nous a permis de verifier que notre AVL etait bien un ABR (en mettant de côté les équilibres), 
+//c'est à dire que cela s'affiche dans l'ordre croissant quand on fait le parcours infixe
 /*
 void affichageInfixe(pArbre a){
 	if(a!=NULL){
