@@ -1,5 +1,5 @@
-#include "crash.h"
-
+#include <stdio.h>
+#include <stdlib.h>
 typedef struct age {        // structure age comprenant les stats des gens de cet age
 	int age;
 	int nbfemmes;				
@@ -355,59 +355,67 @@ void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {
                 int val = stats_age_filtre(c, c->age, genre, profil);
                 if (val > 0) {
                     count_tranche += val;
+                }else {
+                printf("0.0%% \n");
+                break;
                 }
             }
         }
- 
+ 	if(tot_tranche!=0){
+ 		
        float stat = (count_tranche/tot_tranche)*100.0;
         
         if ( genre == 1 ){
         
             if ( profil == 1){
             
-            printf(" entre %d et %d ans, le pourcentage de victimes homme conducteurs est %f \n\n", debut, fin, stat );
+            printf(" entre %d et %d ans, le pourcentage de victimes homme conducteurs est %.2f %% \n\n", debut, fin, stat );
         } else if ( profil == 2){
         
-            printf(" entre %d et %d ans, le pourcentage de victimes homme passagers est %f \n\n", debut, fin, stat );
+            printf(" entre %d et %d ans, le pourcentage de victimes homme passagers est %.2f %% \n\n", debut, fin, stat );
         }else if ( profil == 3){
         
-            printf(" entre %d et %d ans, le pourcentage de victimes homme pietons est %f \n\n", debut, fin, stat );
+            printf(" entre %d et %d ans, le pourcentage de victimes homme pietons est %.2f %% \n\n", debut, fin, stat );
         }else {
         
-            printf(" entre %d et %d ans, le pourcentage de victimes hommes est %f \n\n", debut, fin, stat );
+            printf(" entre %d et %d ans, le pourcentage de victimes hommes est %.2f %% \n\n", debut, fin, stat );
         }
 
         } else if(genre == 2 ){
 
             if ( profil == 1){
 
-                printf(" entre %d et %d ans, le pourcentage de victimes femme conductrices est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes femme conductrices est %.2f %% \n\n", debut, fin, stat );
             } else if ( profil == 2){
 
-                printf(" entre %d et %d ans, le pourcentage de victimes femme passageres est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes femme passageres est %.2f %% \n\n", debut, fin, stat );
             }else if ( profil == 3 ) {
 
-                printf(" entre %d et %d ans, le pourcentage de victimes femme pietonnes est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes femme pietonnes est %.2f %%\n\n", debut, fin, stat );
             }else {
 
-                printf(" entre %d et %d ans, le pourcentage de victimes femme est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes femme est %.2f %%\n\n", debut, fin, stat );
             }
-        }else {
+        }else if( genre == 0 ){
             if ( profil == 1){
         
-                printf(" entre %d et %d ans, le pourcentage de victimes conducteurs est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes conducteurs est %.2f %%\n\n", debut, fin, stat );
             }else if ( profil == 2){
         
-                printf(" entre %d et %d ans, le pourcentage de victimes passagers est %f \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes passagers est %.2f %%\n\n", debut, fin, stat );
             }else if (profil == 3) {
         
-                printf(" entre %d et %d ans, le pourcentage de victimes pietons est %f \n\n", debut, fin, stat );
-            } else {
+                printf(" entre %d et %d ans, le pourcentage de victimes pietons est %.2f %%\n\n", debut, fin, stat );
+            }else if ( profil == 0) {
         
-                printf(" entre %d et %d ans, le pourcentage de victimes totale est logiquement %f lol \n\n", debut, fin, stat );
+                printf(" entre %d et %d ans, le pourcentage de victimes totale est logiquement %.2f %%\n\n", debut, fin, stat );
             }
-        }
-        debut += pas;
+            }
+       
+    }else {
+    printf(" entre %d et %d ans, il n'y a pas de victimes \n", debut, fin );
+    }
+     debut += pas;
     }
 }
 
@@ -434,13 +442,13 @@ void ExeAGEDATA(Age* page){
 	int test4;
 	do {
 
-        printf(" Pour quelle tranche d'age voulez vous consulter des informations ? entre 0 et 120 inclu \n");
+        printf(" Pour quelle tranche d'age voulez vous consulter des informations ? entre 1 et 120 inclu \n");
         test1 = scanf("%d", &tranche);
-        if ( test1 != 1 || tranche < 0 || tranche > 120 ){
-            printf("erreur, veuillez taper un age entre 0 et 120 inclu seulement \n");
+        if ( test1 != 1 || tranche < 1 || tranche > 120 ){
+            printf("erreur, veuillez taper un age entre 1 et 120 inclu seulement \n");
         }
         vider_buffer();
-    }while(test1 !=1 || tranche < 0 || tranche > 120);
+    }while(test1 !=1 || tranche < 1 || tranche > 120);
             
     do {
 
@@ -452,7 +460,7 @@ void ExeAGEDATA(Age* page){
         vider_buffer();
     }while(test3 != 1 || genre < 0 || genre > 2);    
     do {
-        printf(" Voulez vous l'information sur le genre des victimes de cette tranche d'age ? tapez 1 pour un conducteur , 2 pour une passager, 3 sinon \n");
+        printf(" Voulez vous l'information sur le profil des victimes de cette tranche d'age ? tapez 1 pour un conducteur , 2 pour une passagère, 3 pour un piéton, 0 sinon \n");
         test4 = scanf("%d", &profil);
         if ( test4 != 1 || profil < 0 || profil > 3 ){ 
             printf("erreur, veuillez taper 0, 1 ou 2 ou 3 seulement \n");
@@ -563,7 +571,7 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
             }
             printf(" %.2f%% (%d)\n", pct_hf, nb_hf);
         }
-        printf("=======================================================================\n\n");
+        printf("=================================================================================\n\n");
         return;
     }
 
@@ -624,7 +632,7 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
     }
 
     float valeur_un_bloc = max_pct / (float)LARGEUR_MAX;
-    printf("\n=============== PYRAMIDE DES AGES (FEMMES | AGE | HOMMES) ===============\n");
+    printf("\n==================================== PYRAMIDE DES AGES (FEMMES | AGE | HOMMES) ================================================\n");
     if (profil == 1) {
         printf("Profil : conducteurs\n");
     } else if (profil == 2) {
@@ -635,7 +643,7 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
         printf("Profil : tous\n");
     }
     printf("(Echelle : 1 '#' = %.3f%% | Max = %.2f%% | Total = %d)\n\n", valeur_un_bloc, max_pct, tot_victimes);
-    printf("                                      Femmes (%%) |  AGE  | Hommes (%%)\n");
+    printf("                                               Femmes (%%) |  AGE  | Hommes (%%)\n");
 
     for (int age_courant = 0; age_courant <= 120; age_courant++) {
         int nb_f = stats_age_filtre(page, age_courant, 2, profil);
@@ -670,7 +678,7 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
         }
         printf(" %5.2f%%\n", pct_h);
     }
-    printf("===========================================================================\n\n");
+    printf("=============================================================================================================================\n\n");
 }
 
 // Demande les filtres a l'utilisateur puis appelle afficher_pyramide_age
