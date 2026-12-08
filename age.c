@@ -39,7 +39,7 @@ Age* remplirfichier( FILE* f ){
 		fgets(ligne, sizeof(ligne), f);
 		
 
-		             // range les données des vctimes par age tant que le fichier n'est pas vide
+		             // range les données des vctimes par age dans la liste  chainée page  tant que le fichier n'est pas vide
 	
 	
 		while ( fscanf(f, "%d;%d;%d;%d;%d;%d;%d;%d;%d" , &annee, &collision_id, &vehicule_id, &location, &profil, &severity, &genre, &naissance, &trajet ) == 9 ){
@@ -49,7 +49,8 @@ Age* remplirfichier( FILE* f ){
 	age = annee - naissance;
 	 // calcule l'age
 
-	if ( page -> age == 1000 ){ // si on a recensé personne pour l'instant on remplit le premier chainon avec les données qu'on vient de scanner
+	if ( page -> age == 1000 ){              // si on a recensé personne pour l'instant on remplit le premier
+		                                    //chainon avec les données qu'on vient de scanner et on écrase l'age "test" == 1000
 
 	page -> age = age; 
 	switch ( genre ){
@@ -103,7 +104,8 @@ switch ( profil ){
 	Age* test = page;
 	while( test != NULL) {
 	
-		if (  test -> age == age ){  //si l'age est égal à celui du chainon 
+		if (  test -> age == age ){               //si l'age est égal à celui du chainon on incrémente les 
+			                                    //données de ce chainon avec les infos qu'on vient de scanner
 		verif = 1;
 		break;
 } test = test -> suivant;
@@ -150,9 +152,10 @@ switch ( profil ){
 	} test -> tot += 1;
 	}
 	
-	else { 
+	else {                         //si l'age recencé n'est pas égal à l'age du premier chainon on créé un nouveau 
+		                          // chainon qu'on va relier à notre liste chainée 
 
-	Age* new = malloc(sizeof(Age));
+	Age* new = malloc(sizeof(Age)); 
 	
 	new->age = age;
 	new->nbfemmes = 0;
@@ -260,7 +263,7 @@ int compternbtotpers( Age* a) {       // compte le nombre total de personnes imp
 
 
 
-int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // retourne la donnée que l'utilsateur a choisi pour un certain age
+int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // retourne la donnée que l'utilsateur a choisi ( genre et profil )  pour un certain age
      Age* cour = liste;
     while (cour != NULL) {
         if (cour->age == age_choisi && cour->age != 1000) {
@@ -293,14 +296,18 @@ int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // r
 
 
 
-void test( Age* page ){
+void test( Age* page ){  //affiche tous les chainon d'age avec leur info ( utile pour vérifier si la liste chainée est correcte ) 
 
 	Age* p = page;
 
 
 	while( p != NULL ){
 
-	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n  nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n", p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres, p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
+	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n 
+		nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n  
+		nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n"
+		, p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres,
+		p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
 
 	p = p -> suivant; 
 
@@ -315,7 +322,7 @@ void test( Age* page ){
 
 
 
-void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {
+void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {  // afiche le % de personnes ( avec le profil demndé ) impliquées pour chaque tranche d'age
     if (page == NULL || pas <= 0) {
         printf("Parametres invalides pour le calcul par tranche.\n");
         return;
