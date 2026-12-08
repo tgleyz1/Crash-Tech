@@ -44,8 +44,11 @@ et l’insertion des nœuds donc réflexion sur cela (Thaïs et Déborah)
 Amelioration Makefile avec cours en live (Thaïs)
 Avancée du rapport en même temps (Déborah)
 Ajout de commentaires dans les fonction (Deborah)
-→ Week-end : 
+→ Week-end : Avancement du main pour le faire correspondre avec les parties (Thaïs)
+Affichage piramide fini pour la partie 2 (Valentin)
+Partie 3 fini : ajout des fonctions demanderUtilisateur, affichage et commentaires du code (Déborah)
 
+	
 > semaine 4 (7 au 13 décembre) :
 → Mardi :
 → Mercredi :
