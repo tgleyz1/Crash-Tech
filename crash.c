@@ -422,12 +422,3 @@ void affichageInfixe(pArbre a){
 }
 */
 
-int main(){
-	FILE* f = fopen("cy_crash_tech_big_shuffled.csv","r");
-	pArbre a = RecupererDonnees(f);
-	//affichageInfixe(a);
-	DemanderUtilisateur(a);
-	fclose(f);
-	libererAVL(a);
-	return 0;
-}
