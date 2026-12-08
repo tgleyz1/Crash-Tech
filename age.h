@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct age {        // structure age comprenant            les stats des gens de cet age
+typedef struct age { // structure age comprenant les stats des gens de cet age
 
 	int age;
 	int nbfemmes;				
