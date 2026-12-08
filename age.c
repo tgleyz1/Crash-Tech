@@ -1,5 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "crash.h"
+
 typedef struct age {        // structure age comprenant les stats des gens de cet age
 	int age;
 	int nbfemmes;				
