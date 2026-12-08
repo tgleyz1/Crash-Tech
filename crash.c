@@ -1,10 +1,4 @@
 #include"crash.h"
-
-//fonction qui calcul l'age qu'avait l'individu lors de l'accident 
-int age(int annee_accident, int annee_naissance){
-    return annee_accident-annee_naissance;
-}
-
 //fonction qui creer une liste chainee de victime
 Victime * creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
     Victime *n=malloc(sizeof(Victime));
@@ -405,24 +399,29 @@ void DemanderUtilisateur(pArbre a){
 	//puis on sort du programme
 	if(a1 == NULL){
 		printf("Erreur, l'accident n'existe pas\n");
-		printf("Veuillez recommencer");
+		printf("Veuillez recommencer\n");
 		exit(EXIT_FAILURE);
 	}
 	//Sinon on affiche l'accident
 	afficherAccident(a1);
 }
 
+/*
+void affichageInfixe(pArbre a){
+	if(a!=NULL){
+		affichageInfixe(a->fg);
+		printf("%s ",a->nom);
+		affichageInfixe(a->fd);
+	}
+}
+*/
 
 int main(){
 	FILE* f = fopen("cy_crash_tech_big_shuffled.csv","r");
 	pArbre a = RecupererDonnees(f);
+	//affichageInfixe(a);
 	DemanderUtilisateur(a);
 	fclose(f);
 	libererAVL(a);
 	return 0;
 }
-
-
-
-
-
