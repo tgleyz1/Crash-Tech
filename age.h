@@ -23,7 +23,7 @@ struct age* suivant;
 Age* remplirfichier( FILE* f );
 int compternbtotpers( Age* a);
 int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil);
-void test( Age* page );
+//void test( Age* page );
 void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil);
 void vider_buffer();
 void ExeAGEDATA(Age* page);

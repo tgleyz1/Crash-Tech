@@ -24,6 +24,7 @@ int main(int argc, char ** argv){
 			exit(EXIT_FAILURE);
 		    }
 		page = remplirfichier(f);
+		test(page);
 		fclose(f);
 		int testF;
 		int bonus;
