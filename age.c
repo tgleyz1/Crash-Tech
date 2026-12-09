@@ -296,15 +296,20 @@ int stats_age_filtre( Age* liste, int age_choisi, int genre, int profil) {  // r
 
 
 
-void test( Age* page ){  //affiche tous les chainon d'age avec leur info ( utile pour vérifier si la liste chainée est correcte ) 
+void test( Age* page ){  //affiche tous les chainon d'age avec leur données ( utile pour vérifier si la liste chainée est correcte ) 
 
 	Age* p = page;
 
 
 	while( p != NULL ){
 
-	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n", p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres, p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
-		p = p -> suivant; 
+	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n 
+		nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n  
+		nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n"
+		, p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres,
+		p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
+
+	p = p -> suivant; 
 
 	}
 }
@@ -328,25 +333,24 @@ void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {  //
     while (debut <= 120) {
         int fin = debut + pas - 1;
         if (fin > 120) {
-            fin = 120; // optionnel : borne la derniere tranche a 120 ans
+            fin = 120;                                                  // optionnel : borne la derniere tranche a 120 ans, 
+			                                                            // peut etre modfé pour s'adapter à numporte quel age max
         }
 
         float count_tranche = 0.0f;
         float tot_tranche = 0.0f;
 
-        for (Age* c = page; c != NULL; c = c->suivant) {
+        for (Age* c = page; c != NULL; c = c->suivant) {                  // calcul le nombre total de victimes pour une tranche d'age et 
+			                                                             // le nombre de personnes impliquées par la dmd de l'utilisateur
             if (c->age >= debut && c->age <= fin) {
                 tot_tranche += c->tot;
                 int val = stats_age_filtre(c, c->age, genre, profil);
                 if (val > 0) {
                     count_tranche += val;
-                }else {
-                printf("0.0%% \n");
-                break;
                 }
             }
         }
- 	if(tot_tranche!=0){
+ 	if(tot_tranche!=0){                                                 // si on recensé des victimes dans cette tranche, alors on calcule le % et on l'affiche 
  		
        float stat = (count_tranche/tot_tranche)*100.0;
         
@@ -398,13 +402,13 @@ void afficher_stats_par_tranche(Age* page, int pas, int genre, int profil) {  //
             }
        
     }else {
-    printf(" entre %d et %d ans, il n'y a pas de victimes \n", debut, fin );
+    printf(" entre %d et %d ans, il n'y a pas de victimes \n", debut, fin );                 // si on recensé personne dans cette tranche d'age
     }
      debut += pas;
     }
 }
 
-void vider_buffer() {
+void vider_buffer() {                                                                         //vider le buffer en cas de saisie incorrecte, pour permettre à l'utilisateur de se corriger
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
@@ -416,7 +420,8 @@ void vider_buffer() {
 
 
 
-void ExeAGEDATA(Age* page){
+void ExeAGEDATA(Age* page){                               //  Affiche pour chaque tranche d'age, du premier chainon au dernier chainon, 
+	                                                     // le % de personnes impliquées selon les filtre de l'utilisateur
 
 	int tranche;
 	int genre;
@@ -427,7 +432,7 @@ void ExeAGEDATA(Age* page){
 	int test4;
 	do {
 
-        printf(" Pour quelle tranche d'age voulez vous consulter des informations ? entre 1 et 120 inclu \n");
+        printf(" Pour quelle tranche d'age voulez vous consulter des informations ? entre 1 et 120 inclu \n");               //demande la tranche d'age voulu
         test1 = scanf("%d", &tranche);
         if ( test1 != 1 || tranche < 1 || tranche > 120 ){
             printf("erreur, veuillez taper un age entre 1 et 120 inclu seulement \n");
@@ -437,7 +442,7 @@ void ExeAGEDATA(Age* page){
             
     do {
 
-        printf(" Voulez vous l'information sur le genre des victimes de cette tranche d'age ? tapez 1 pour un homme , 2 pour une femme, 0 sinon \n");
+        printf(" Voulez vous l'information sur le genre des victimes de cette tranche d'age ? tapez 1 pour un homme , 2 pour une femme, 0 sinon \n");      // demande le filtre du genre
         test3 = scanf("%d", &genre);
         if ( test3 != 1 || genre < 0 || genre > 2 ){ 
             printf("erreur, veuillez taper 0, 1 ou 2 seulement \n");
@@ -446,21 +451,22 @@ void ExeAGEDATA(Age* page){
     }while(test3 != 1 || genre < 0 || genre > 2);    
     do {
         printf(" Voulez vous l'information sur le profil des victimes de cette tranche d'age ? tapez 1 pour un conducteur , 2 pour une passagère, 3 pour un piéton, 0 sinon \n");
-        test4 = scanf("%d", &profil);
+        test4 = scanf("%d", &profil);                                                         // demande le filtre du profil
         if ( test4 != 1 || profil < 0 || profil > 3 ){ 
             printf("erreur, veuillez taper 0, 1 ou 2 ou 3 seulement \n");
         }
         vider_buffer();
     }while(test4 != 1 || profil < 0 || profil > 3);
 
-    afficher_stats_par_tranche(page, tranche, genre, profil);  
+    afficher_stats_par_tranche(page, tranche, genre, profil);                    // effectue la fonction qui affiche les % des victimes ayant les filtres 
+	                                                                            //  qu'on vient de scanner pour chaque tranche d'age
 
     }
 
-// Calcule le pourcentage maximum observe entre 0 et 120 ans pour un (genre, profil) donne,
-// par rapport au nombre total de victimes du fichier (sert d'echelle proportionnelle).
-float calculer_max_pourcentage(Age* page, int genre, int profil) {
-    int tot_victimes = compternbtotpers(page);
+
+
+float calculer_max_pourcentage(Age* page, int genre, int profil) {                            // Calcule le pourcentage maximum observé entre le premier et le dernier chainon pour un (genre, profil) donné,
+    int tot_victimes = compternbtotpers(page);                                               // par rapport au nombre total de victimes du fichier (sert d'echelle proportionnelle).
     if (tot_victimes <= 0) {
         return 0.0;
     }
@@ -478,16 +484,11 @@ float calculer_max_pourcentage(Age* page, int genre, int profil) {
     return max_pct;
 }
 
-// Affiche la pyramide des ages de 0 a 120 ans selon les choix de genre et de profil :
-// - genre == 1 : barre classique pour les hommes uniquement
-// - genre == 2 : barre classique pour les femmes uniquement
-// - genre == 0 : mode miroir (Femmes a gauche | AGE au milieu | Hommes a droite)
-// - genre == 3 : barre de la somme (hommes et femmes confondues) a chaque age
-//
 
-void afficher_pyramide_age(Age* page, int genre, int profil) {
+
+void afficher_pyramide_age(Age* page, int genre, int profil) {                                         // Affiche la pyramide des ages de 0 a 120 ans selon les choix de genre et de profil :
     if (page == NULL ) {
-        printf("Aucune donnee disponible pour afficher la pyramide.\n");
+        printf("Aucune donnee disponible pour afficher la pyramide.\n");                                                                                                                      
         return;
     }
 
@@ -498,18 +499,19 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
         return;
     }
 
-    // Nombre maximal de '#' correspondant au plus grand pourcentage de la pyramide
+    // Nombre maximal de '#' correspondant au plus grand pourcentage de la pyramide ( fonction calculer_max_pourcentage )
     float LARGEUR_MAX = 50.00;
 
     // Mode 3 : additionne hommes et femmes du profil choisi a chaque age 
-    if (genre == 3) {
+    if (genre == 3) {                                                                                   // - genre == 3 : barre de la somme (hommes et femmes confondues) a chaque age
         float max_pct_hf = 0.0;
 
         // trouve le pourcentage max de (hommes + femmes) pour bien afficher l'échelle
-        for (int age_courant = 0; age_courant <= 120; age_courant++) {
+        for (int age_courant = 0; age_courant <= 120; age_courant++) {                      // va calculer de 0 à 120 le nb de personnes hommes et femmes impliquées selon les les filtres 
+			                                                                               // du profil et regarder le % max ( pour quel age et quel genre ) 
             int nb_h = stats_age_filtre(page, age_courant, 1, profil);
             int nb_f = stats_age_filtre(page, age_courant, 2, profil);
-            if (nb_h < 0) nb_h = 0;
+            if (nb_h < 0) nb_h = 0;                                               // si personne est rencensé on va recevoir -1 de stat_age_filtre mais du coup on l'écrase à 0 
             if (nb_f < 0) nb_f = 0;
 
             float pct_hf = ((float)(nb_h + nb_f) / (float)tot_victimes) * 100.0;
@@ -518,15 +520,15 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
             }
         }
 
-        if (max_pct_hf == 0.0) {
+        if (max_pct_hf == 0.0) {                                                     // si on a recensé personne
             printf("Aucune victime ne correspond a ces filtres.\n");
             return;
         }
 
-        float valeur_un_bloc = max_pct_hf / LARGEUR_MAX;
+        float valeur_un_bloc = max_pct_hf / LARGEUR_MAX;                                                     // donne le % pour un "#" en fonction du % max, soit 1 "#" = max/50
         printf("\n=========== PYRAMIDE DES AGES (HOMMES ET FEMMES CONFONDUES) ===========\n");
         if (profil == 1) {
-            printf("Profil : conducteurs\n");
+            printf("Profil : conducteurs\n");                                                                   // rappelle à l'utilisateur le profil qu'il a choisi
         } else if (profil == 2) {
             printf("Profil : passagers\n");
         } else if (profil == 3) {
@@ -544,17 +546,17 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
             if (nb_f < 0) nb_f = 0;
 
             int nb_hf = nb_h + nb_f;
-            float pct_hf = ((float)nb_hf / (float)tot_victimes) * 100.0;
-            int nb_blocs = (int)((pct_hf / max_pct_hf) * LARGEUR_MAX + 0.5);
+            float pct_hf = ((float)nb_hf / (float)tot_victimes) * 100.0;                           // calcul le % d'homme et femmes confondues pour un age et profil 
+            int nb_blocs = (int)((pct_hf / max_pct_hf) * LARGEUR_MAX + 0.5);                      // calcul le nombre de # qu'il faut mettre en fonction du % de personnes concernées
             if (nb_hf > 0 && nb_blocs == 0) {
                 nb_blocs = 1;
             }
 
-            printf("%3d ans | ", age_courant);
+            printf("%3d ans | ", age_courant);                                                        // affiche l'age
             for (int i = 0; i < nb_blocs; i++) {
-                printf("#");
+                printf("#");                                                                         //affiche le nombre de # en fonction du %
             }
-            printf(" %.2f%% (%d)\n", pct_hf, nb_hf);
+            printf(" %.2f%% (%d)\n", pct_hf, nb_hf);                                                 //affiche le % 
         }
         printf("=================================================================================\n\n");
         return;
@@ -562,9 +564,9 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
 
     // Modes 1 et 2 : barre classique pour homme ou femme
     if (genre == 1 || genre == 2) {
-        float max_pct = calculer_max_pourcentage(page, genre, profil);
-        if (max_pct == 0.0f) {
-            printf("Aucune victime ne correspond a ces filtres.\n");
+        float max_pct = calculer_max_pourcentage(page, genre, profil);                                   // - genre == 1 : barre classique pour les hommes uniquement
+        if (max_pct == 0.0f) {                                                                           // - genre == 2 : barre classique pour les femmes uniquement
+            printf("Aucune victime ne correspond a ces filtres.\n");                                     
             return;
         }
 
@@ -575,7 +577,7 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
             printf("\n================ PYRAMIDE DES AGES (FEMMES) ================\n");
         }
         if (profil == 1) {
-            printf("Profil : conducteurs\n");
+            printf("Profil : conducteurs\n");                                                        // rappelle à l'utilisateur le profil qu'il a choisi
         } else if (profil == 2) {
             printf("Profil : passagers\n");
         } else if (profil == 3) {
@@ -583,14 +585,14 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
         } else {
             printf("Profil : tous\n");
         }
-        printf("(Echelle : 1 '#' = %.3f%% | Max = %.2f%% | Total = %d)\n\n", valeur_un_bloc, max_pct, tot_victimes);
+        printf("(Echelle : 1 '#' = %.3f%% | Max = %.2f%% | Total = %d)\n\n", valeur_un_bloc, max_pct, tot_victimes);            // donne l'échelle de # à l'utilisateur, le % max et le tot de victimes
 
         for (int age_courant = 0; age_courant <= 120; age_courant++) {
             int nb = stats_age_filtre(page, age_courant, genre, profil);
             if (nb < 0) nb = 0;
 
-            float pct = ((float)nb / (float)tot_victimes) * 100.0;
-            int nb_blocs = (int)((pct / max_pct) * LARGEUR_MAX + 0.5);
+            float pct = ((float)nb / (float)tot_victimes) * 100.0;                                              // calcul le % d'homme et femmes confondues pour un age et profil 
+            int nb_blocs = (int)((pct / max_pct) * LARGEUR_MAX + 0.5);                                           // calcul le nombre de # qu'il faut mettre en fonction du % de personnes concernées
             if (nb > 0 && nb_blocs == 0) nb_blocs = 1;
 
             printf("%3d ans | ", age_courant);
@@ -602,8 +604,8 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {
         printf("============================================================\n\n");
         return;
     }
-
-    // Mode 0 : miroir (Femmes a gauche | AGE au milieu | Hommes a droite)
+    // - genre == 0 
+    // Mode 0 : miroir (Femmes a gauche | AGE au milieu | Hommes a droite)                            
     float max_f = calculer_max_pourcentage(page, 2, profil);
     float max_h = calculer_max_pourcentage(page, 1, profil);
     float max_pct = max_f;
@@ -696,14 +698,14 @@ void PYRAMIDEAGE(Age* page) {
         vider_buffer();
     } while (check != 1 || profil < 0 || profil > 3);
 
-    afficher_pyramide_age(page, genre, profil);
+    afficher_pyramide_age(page, genre, profil);                // effectue pyramide_age pour afficher la pyramide selon les filtres de l'utilisateur
 }
 
 
 void liberer_liste(Age* page) {
     Age* cour = page;
     while (cour != NULL) {
-        Age* suivant = cour->suivant;
+        Age* suivant = cour->suivant;                           // free la liste chainée
         free(cour);
         cour = suivant;
     }
