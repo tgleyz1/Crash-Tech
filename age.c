@@ -479,7 +479,6 @@ void afficher_pyramide_age(Age* page, int genre, int profil) {                  
 
     //  nombre total de victimes sur l'ensemble du fichier
     int tot_victimes = compternbtotpers(page);
-	printf("%d", tot_victimes);
     if (tot_victimes <= 0) {
         printf("Aucune victime recensee.\n");
         return;
