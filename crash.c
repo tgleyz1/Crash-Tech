@@ -2,11 +2,11 @@
 
 //fonction qui calcul l'age qu'avait l'individu lors de l'accident 
 int age(int annee_accident, int annee_naissance){
-    return annee_accident-annee_naissance;
+    return annee_accident - annee_naissance;
 }
 
 //fonction qui creer une liste chainee de victime
-Victime * creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
+Victime *creationVictime(int type, int genre, int annee_accident, int annee_naissance, int gravite){
     Victime *n=malloc(sizeof(Victime));
     if(n==NULL){
         exit(1);

@@ -8,7 +8,7 @@ int max(int a, int b){
 	return a>b ? a : b;
 }
 
-int** creationTableau(FILE* f) {
+int** creationTableau(FILE* f){
 	if(f == NULL) exit(EXIT_FAILURE);
 	//le programme s'est terminé sur un échec ou une erreur 
 	//EXIT_FAILURE arrête immédiatement le programme et renvoie un code d'erreur 

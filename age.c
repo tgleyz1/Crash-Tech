@@ -303,13 +303,8 @@ void test( Age* page ){  //affiche tous les chainon d'age avec leur info ( utile
 
 	while( p != NULL ){
 
-	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n 
-		nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n  
-		nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n"
-		, p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres,
-		p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
-
-	p = p -> suivant; 
+	printf( " voici les données des gens ayant %d ans : \n nombre de femmes : %d \n nombre d'hommes %d \n nb de passagers %d \n nb de conducteurs %d \n nb de pietons %d \n nb d'homme passagers %d \n nb de femmes passagères %d \n nb d'hommes conducteurs %d \n  nombre de femmes conductrices %d \n nombre d'homme pietons %d \n  nombre de femmes pitonnes %d \n nb de personnes tot %d \n\n\n", p -> age, p -> nbfemmes, p-> nbhommes, p -> nbpassagers, p -> nbconducteurs, p -> nbpietons, p -> nbhommespassagers, p -> nbfemmespassageres, p -> nbhommesconducteurs, p -> nbfemmesconductrices, p -> nbhommespietons, p -> nbfemmespietonnes,   p -> tot );
+		p = p -> suivant; 
 
 	}
 }
