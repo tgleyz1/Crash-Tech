@@ -417,28 +417,28 @@ void ExeAGEDATA(Age* page){                               //  Affiche pour chaqu
 	int test4;
 	do {
 
-        printf(" Pour quelle tranche d'age voulez vous consulter des informations ? entre 1 et 120 inclu \n");               //demande la tranche d'age voulu
+        printf("Pour quelle tranche d'age voulez vous consulter des informations ? entre 1 et 120 inclu. \n");               //demande la tranche d'age voulu
         test1 = scanf("%d", &tranche);
         if ( test1 != 1 || tranche < 1 || tranche > 120 ){
-            printf("erreur, veuillez taper un age entre 1 et 120 inclu seulement \n");
+            printf("erreur, veuillez taper un age entre 1 et 120 inclu seulement. \n");
         }
         vider_buffer();
     }while(test1 !=1 || tranche < 1 || tranche > 120);
             
     do {
 
-        printf(" Voulez vous l'information sur le genre des victimes de cette tranche d'age ? tapez 1 pour un homme , 2 pour une femme, 0 sinon \n");      // demande le filtre du genre
+        printf("Voulez vous l'information sur le genre des victimes de cette tranche d'age ? tapez 1 pour un homme , 2 pour une femme, 0 sinon. \n");      // demande le filtre du genre
         test3 = scanf("%d", &genre);
         if ( test3 != 1 || genre < 0 || genre > 2 ){ 
-            printf("erreur, veuillez taper 0, 1 ou 2 seulement \n");
+            printf("erreur, veuillez taper 0, 1 ou 2 seulement. \n");
         }
         vider_buffer();
     }while(test3 != 1 || genre < 0 || genre > 2);    
     do {
-        printf(" Voulez vous l'information sur le profil des victimes de cette tranche d'age ? tapez 1 pour un conducteur , 2 pour une passagère, 3 pour un piéton, 0 sinon \n");
+        printf("Voulez vous l'information sur le profil des victimes de cette tranche d'age ? tapez 1 pour un conducteur , 2 pour une passagère, 3 pour un piéton, 0 sinon. \n");
         test4 = scanf("%d", &profil);                                                         // demande le filtre du profil
         if ( test4 != 1 || profil < 0 || profil > 3 ){ 
-            printf("erreur, veuillez taper 0, 1 ou 2 ou 3 seulement \n");
+            printf("erreur, veuillez taper 0, 1 ou 2 ou 3 seulement. \n");
         }
         vider_buffer();
     }while(test4 != 1 || profil < 0 || profil > 3);
