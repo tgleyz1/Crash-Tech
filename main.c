@@ -20,7 +20,7 @@ int main(int argc, char ** argv){
 	    	Age* page = NULL;
 		
 		if(f==NULL){
-			printf("erreur ouverture fichier \n");
+			printf("Erreur ouverture fichier \n");
 			exit(EXIT_FAILURE);
 		    }
 		page = remplirfichier(f);
