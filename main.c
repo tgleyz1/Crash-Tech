@@ -6,16 +6,16 @@ int main(int argc, char ** argv){
 
 	if(strcmp(argv[1], "YEAR_DATA") == 0){
 		FILE* f = fopen(argv[2],"r");  //fonction annee.c sur github
-		printf("Vous avez choisi le mode YEAR_DATA. \n");
-	    	printf("Vous pouvez consulter les statistiques d'accidents par année.\n");
+		printf("\nVous avez choisi le mode YEAR_DATA. \n");
+	    	printf("Vous pouvez consulter les statistiques d'accidents par année.\n\n");
 		int **tab = creationTableau(f);
 	    	consultationStatistique(tab);
 		fclose(f);
 		}
 	else if(strcmp(argv[1], "AGE_DATA") == 0){
 		FILE* f = fopen(argv[2],"r"); //foncton age.c sur github
-	    	printf("Vous avez choisi le mode AGE_DATA. \n");
-	   	printf("Vous pouvez consulter les statistiques par rapport à l'âge des personnes impliquées dans les accidents.\n");
+	    	printf("\nVous avez choisi le mode AGE_DATA. \n");
+	   	printf("Vous pouvez consulter les statistiques par rapport à l'âge des personnes impliquées dans les accidents.\n\n");
 	            
 	    	Age* page = NULL;
 		
@@ -44,8 +44,8 @@ int main(int argc, char ** argv){
 	}
 	else if(strcmp(argv[1], "CRASH_DATA") == 0){
 		FILE* f = fopen(argv[2],"r");  //fonction crash.h sur github
-		printf("Vous avez choisi le mode CRASH_DATA. \n");
-		printf("Vous pouvez consulter les données liées à un accident.\n");
+		printf("\nVous avez choisi le mode CRASH_DATA. \n");
+		printf("Vous pouvez consulter les données liées à un accident.\n\n");
 				
 		pArbre a = RecupererDonnees(f);
 		DemanderUtilisateur(a);
