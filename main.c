@@ -25,11 +25,10 @@ int main(int argc, char ** argv){
 		    }
 		page = remplirfichier(f);
 		fclose(f);
-		test(page);
 		int testF;
 		int bonus;
 		do {
-		    printf(" Voulez vous l'information sur les victimes en fonction d'une certaine tranche d'age ? \nTapez 1 si oui, 2 si vous préférez juste une vue globale \n");
+		    printf("Voulez vous l'information sur les victimes en fonction d'une certaine tranche d'age ? \nTapez 1 si oui, 2 si vous préférez juste une vue globale. \n");
 		    testF = scanf("%d", &bonus);
 		    if ( testF != 1 || bonus < 1 || bonus > 2 ){ 
 			 printf("Erreur, veuillez taper 1 ou 2 seulement \n");
