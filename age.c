@@ -714,6 +714,7 @@ void liberer_liste(Age* page) {
     }
 }
 
+/*
 int main(){
 
     Age* page = NULL;
@@ -745,3 +746,4 @@ int main(){
 	liberer_liste(page);
 	return 0;
 }
+*/
