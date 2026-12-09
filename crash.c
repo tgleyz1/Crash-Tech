@@ -308,7 +308,7 @@ void afficherAccident(pArbre a){
         return;
     }
 	//affichage du nom de l'accident
-    printf("Accident : %s\n", a->nom);
+    printf("\nAccident : %s\n\n", a->nom);
     Vehicule *v = a->v;
 
 	//On commence par parcourir le vehicule n*1 et ainsi de suite
@@ -376,26 +376,26 @@ void DemanderUtilisateur(pArbre a){
 	int annee;
 	//On commence par demander l'annee et on verifie que les valeurs sont correctes
 	do{
-		printf("L'accident a eu lieu en quelle annee ? (Attention, l'annee doit être comprise entre 2004 et 2025)\n");
+		printf("\nL'accident a eu lieu en quelle annee ? (Attention, l'annee doit être comprise entre 2004 et 2025)\n");
 			if (scanf("%d", &annee) != 1){
             	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
             	annee = -1;
             }
 		if(annee < 2004 || annee > 2025){
-			printf("Veuillez saisir une annee comprise entre 2004 et 2025\n");
+			printf("\nVeuillez saisir une annee comprise entre 2004 et 2025\n");
 		}
 	}while(annee < 2004 || annee > 2025);
 	
 	int id;
 	//Puis on demande l'ID de l'accident ("Id_collision")
 	do{
-		printf("Veuillez saisir l'ID de l'accident\n");
+		printf("\nVeuillez saisir l'ID de l'accident\n");
 		if (scanf("%d", &id) != 1){
             	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
             	id = -1;
             }
 		if(id<0){
-			printf("Veuillez saisir un ID valide s'il vous plait\n");
+			printf("\nVeuillez saisir un ID valide s'il vous plait\n");
 		}
 	}while(id<0);
 	//On creer le nom avec les information de l'utilisateur pour pouvoir ensuite rechercher
