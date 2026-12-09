@@ -17,9 +17,11 @@ Rapport Projet crashTech
 
 → Mardi : création du lien Git hub, lecture du sujet et on a essayé de comprendre le sujet 
 (Plus que ce qu'on avait déjà compris en CM)
+
 → Mercredi : répartition du travail
  	1. Thaïs & Déborah pour la partie 1 ; difficultés pour la mise en forme du tableau (pour comprendre)
 	2. Valentin pour la partie 2
+
 → Week-end : Création du Makefile (Thaïs)
 Avancée de la partie 1(Déborah)
 
@@ -37,6 +39,7 @@ suite de la partie 2 et première réussite de compilation
 → Mardi : réglage de problèmes dans la partie 2 (Valentin)
 Avancement de l’avl + moment de réflexion sur la manière de s’y prendre (Thaïs et Déborah)
 Création du rapport et début des écrits (Déborah)
+
 → Mercredi : Réglage de certains dysfonctionnements dans la partie 1 en rapport avec l’affichage (Valentin) 
 Problème rencontré pour bien indiqué l'âge des individus
 Création de nouvelles fonctions pour la partie 3, difficulté sur l’ajout des chainons (des listes victimes et véhicules) dans l’avl 
@@ -44,14 +47,24 @@ et l’insertion des nœuds donc réflexion sur cela (Thaïs et Déborah)
 Amelioration Makefile avec cours en live (Thaïs)
 Avancée du rapport en même temps (Déborah)
 Ajout de commentaires dans les fonction (Deborah)
+
 → Week-end : Avancement du main pour le faire correspondre avec les parties (Thaïs)
 Affichage piramide fini pour la partie 2 (Valentin)
 Partie 3 fini : ajout des fonctions demanderUtilisateur, affichage et commentaires du code (Déborah)
 
 	
 > semaine 4 (7 au 13 décembre) :
-→ Mardi :
-→ Mercredi :
-→ Week-end :
+
+→ Mardi : Modification de tous les affichages dans la partie 3 (Valentin)
+avancement de la fonction principale et début du ReadMe (Thaïs)
+reglage des derniers beugs de la partie 3 (Deborah)
+
+→ Mercredi : commentaires de la partie 2 (Valentin)
+Reglage de la compilation du fichier global contenant tous les fichiers, reglage de tous les beugs dont ceux du makefile (Thaïs & Valentin & Deborah)
+Avancement du rapport (Deborah)
+
+→ Week-end : fin : dernières amélioration affichage et reglages des derniers trucs (Valentin,Thaïs, Deborah)
+fin du ReadMe (Thaïs)
+fin du rapport (Deborah)
 
 	III) Limitations du projet 
