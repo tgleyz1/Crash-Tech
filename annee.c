@@ -24,7 +24,7 @@ int** creationTableau(FILE* f){
         	exit(EXIT_FAILURE);
         	
         }
-		tab[i][0] = 2004 + i;
+		tab[i][0] = 2005 + i;
 		for(int j = 1; j < COL; j++){
         	tab[i][j] = 0;
 			//On met toutes les cases à 0 pour tout initialiser
@@ -41,7 +41,7 @@ int** creationTableau(FILE* f){
     int annee, idCollision, idVehicule, localisation, typeUsager, gravite, genre, naissance, trajet;
 	while(fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d",&annee, &idCollision, &idVehicule, &localisation,
 			&typeUsager, &gravite, &genre, &naissance, &trajet)==9){
-    	int i = annee - 2004;
+    	int i = annee - 2005;
         if(i >= 0 && i < LIGNE){
             //Nombre d'accidents
             if(max(idCollision,tab[i][1]) == idCollision){
@@ -65,19 +65,19 @@ void consultationStatistique(int **tab){
 		}
     int annee;
     do{
-        printf("Quelle est l'année que vous voulez consulter ? (comprise entre 2004 et 2025)\n");
+        printf("Quelle est l'année que vous voulez consulter ? (comprise entre 2005 et 2024)\n");
         if (scanf("%d", &annee) != 1){
             while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
             annee = -1;
             }
-		if(annee < 2004 || annee > 2025){
+		if(annee < 2005 || annee > 2024){
 			printf("Veuillez saisir une annee comprise entre 2004 et 2025\n");
 		}
-    }while(annee < 2004 || annee > 2025);
+    }while(annee < 2005 || annee > 2024);
 
     if(tab != NULL){
 		//On retrouve la case du tableau pour pouvoir afficher la bonne ligne
-        int i = annee - 2004;
+        int i = annee - 2005;
 		//affichage de la ligne demandée
         printf("Année %d -> Nombre d'Accident total: %d, tués: %d, graves: %d, légers: %d, indemnes: %d\n",
                tab[i][0], tab[i][1], tab[i][2], tab[i][3], tab[i][4], tab[i][5]);
