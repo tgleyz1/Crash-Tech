@@ -5,5 +5,5 @@
 
 int max(int a, int b);
 int** creationTableau(FILE* f);
-vois bonus(int **tab);
+void bonus(int **tab);
 void consultationStatistique(int **tab);
