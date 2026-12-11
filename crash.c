@@ -381,10 +381,10 @@ void DemanderUtilisateur(pArbre a){
             	while (getchar() != '\n'); // vider le buffer en cas de saisie non numérique 
             	annee = -1;
             }
-		if(annee < 2004 || annee > 2025){
+		if(annee < 2005 || annee > 2024){
 			printf("\nVeuillez saisir une annee comprise entre 2004 et 2025\n");
 		}
-	}while(annee < 2004 || annee > 2025);
+	}while(annee < 2005 || annee > 2024);
 	
 	int id;
 	//Puis on demande l'ID de l'accident ("Id_collision")
