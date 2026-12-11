@@ -241,5 +241,3 @@ void consultationStatistique(int **tab){
 	free(tab);
 }
 
-
-		
