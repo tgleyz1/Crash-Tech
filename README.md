@@ -1,6 +1,6 @@
 Crash-Tech
 
-L’objectif de ce projet est de réaliser un programme permettant d’observer des statistiques liées aux accidents de la route survenus en France entre 2005 et 2024 inclus. 
+L’objectif de ce projet est de réaliser un programme permettant d’observer des statistiques liées aux accidents de la route survenus en France entre 2005 et 2024 inclus.  
 ATTENTION /!\ Le fichier doit être dans le dossier courant.
 
 Pour compiler : make  
