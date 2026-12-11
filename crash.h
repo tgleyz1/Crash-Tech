@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #define TAILLE 1000
-#define N 25
+#define N 30
 
 typedef struct victime{
   int type; // type d'usager de la route au moment de l'accident
