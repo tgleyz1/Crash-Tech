@@ -1,4 +1,4 @@
-#include"annee.c"
+#include"annee.h"
 
 //20 lignes pour chaque annee et 6 colonnes pour les différentes (voir les constantes LIGNES et COL)
 //annee, idCollision, idVehicule, localisation, type_usager, gravite, genre, naissance, trajet;
