@@ -70,3 +70,4 @@ fin du rapport (Deborah)
 
 	III) Limitations du projet 
 Affichage pas exceptionnel
+Un peu long l'éxécution du CRASH-DATA (on sait pas si on pouvait faire moins long ou pas)
