@@ -65,6 +65,8 @@ Avancement du rapport (Deborah)
 
 → Week-end : fin : dernières amélioration affichage et reglages des derniers trucs (Valentin,Thaïs, Deborah)
 fin du ReadMe (Thaïs)
+fin du bonus et vérifications que ça compile bien (Deborah)
 fin du rapport (Deborah)
 
 	III) Limitations du projet 
+Affichage pas exceptionnel
