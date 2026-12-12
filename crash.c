@@ -133,8 +133,8 @@ pArbre equilibrage(pArbre a){
 }
 
 //On free la liste chainée Victime pour libérer de la mémoire
-void libererVictimes(Victime *victime) {
-    while (victime != NULL) {
+void libererVictimes(Victime *victime){
+    while (victime != NULL){
         Victime *suiv = victime->suiv;
         free(victime);
         victime = suiv;
@@ -144,8 +144,8 @@ void libererVictimes(Victime *victime) {
 //On free la liste chainée Vehicule pour libérer de la mémoire
 //fonction recursive qui appelle libererVictime pour liberer chaque victime
 //de chaque voiture
-void libererVehicules(Vehicule *v) {
-    while (v != NULL) {
+void libererVehicules(Vehicule *v){
+    while (v != NULL){
         Vehicule *suiv = v->suiv;
         libererVictimes(v->n);
         free(v);
