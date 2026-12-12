@@ -66,7 +66,7 @@ void bonus(int **tab){
             	n = -1;
 		}
 		if(n<0 || n>1){
-			printf("Erreur, veuillez saisir 0 ou 1");
+			printf("Erreur, veuillez saisir 0 ou 1\n");
 		}
 	
 	}while(n<0 || n>1);
